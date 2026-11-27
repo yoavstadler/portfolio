@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Design Logs - Yoav Stadler</title>
+<meta name="description" content="Systems design logs with the real numbers behind each iteration.">
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+<header class="bar"><a class="brand" href="index.html">YOAV STADLER</a><button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button><nav><a href="index.html" class="top">Home</a><div class="dd"><a href="shipped-games.html" class="top">Games</a><div class="menu"><a href="shipped-games.html">Shipped Games</a><a href="student-games.html">Student Games</a><a href="game-jams.html">Game Jams</a></div></div><div class="dd on"><a href="fan-gdd-series.html" class="top">Design Documents</a><div class="menu"><a href="fan-gdd-series.html">Fan GDD Series</a><a href="system-documents.html" aria-current="page">System Documents</a></div></div><a href="3d-art.html" class="top">3D Art</a><a href="contact.html" class="top">Contact</a></nav></header>
+<section class="banner"><h1>System Design Logs</h1><p>Iteration notes with the real numbers</p></section>
+<main>
+<div class="wrap"><nav class="subnav"><a href="fan-gdd-series.html">Fan GDD Series</a><a href="system-documents.html" aria-current="page">System Documents</a></nav><article class="card" id="log"><h2>Wave Spawning Difficulty</h2><div class="pf-badges"><span class="pf-badge">Game jam log - Big Red, Little Red</span></div><div class="pf-logsplit"><div class="pf-logpic"><img src="assets/media/brlr-wave-chart.jpg" alt="Wave difficulty chart - enemy load and enemy mix across 20 waves" loading="lazy"></div><div><p>An iteration log tracking a broken difficulty curve during the jam - early waves that punished new players and late waves that had gone slack, plus the real numbers behind fixing both.</p><ul class="pf-ul"><li>Moving from a linear difficulty ramp to a sine-based curve to give players breathing room after spikes</li><li>Retuning enemy-type introductions so new enemies teach their behavior before punishing mistakes</li><li>The actual tuning values: Big Red's dash duration, Little Red's grenade cooldown, and per-wave enemy counts</li><li>What playtesting revealed - including a compounding-upgrade problem that wasn't fully solved by the jam's end</li></ul><div class="pf-btns"><button class="pf-btn" data-embed="https://drive.google.com/file/d/17ti0blt8rceYqNd_v5MBtP4S3-yf9eCy/preview">Read the full log here</button><a class="pf-btn ghost" href="https://drive.google.com/file/d/17ti0blt8rceYqNd_v5MBtP4S3-yf9eCy/preview" target="_blank" rel="noopener">Open in new tab</a><a class="pf-quiet" href="https://drive.google.com/uc?export=download&id=17ti0blt8rceYqNd_v5MBtP4S3-yf9eCy">Download PDF</a><a class="pf-quiet" href="game-jams.html#bigred">See the game &rarr;</a></div></div></div></article></div>
+</main>
+<footer class="foot"><div class="wrap"><span>&copy; 2026 Yoav Stadler</span><span><a href="mailto:yoav.stadler@gmail.com">Email</a><a href="https://www.linkedin.com/in/yoav-stadler" target="_blank" rel="noopener">LinkedIn</a><a href="https://sketchfab.com/Yoav_Stadler" target="_blank" rel="noopener">Sketchfab</a><a href="https://drive.google.com/file/d/1gcEmQcEfi3NBi9tTSo0CpcGJJECU0DMk/view?usp=sharing" target="_blank" rel="noopener">CV</a></span></div></footer>
+<div class="viewer" hidden><div class="vbox"><button class="vclose" aria-label="Close">&times;</button><iframe title="Document" allow="autoplay"></iframe></div></div>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

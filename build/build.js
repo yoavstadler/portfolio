@@ -85,7 +85,7 @@ page('fan-gdd-series.html','Fan GDD Series - Yoav Stadler','Fan game design docu
 page('system-documents.html','System Design Logs - Yoav Stadler','Systems design logs with the real numbers behind each iteration.','<div class="wrap">'+sub(DOCS,'system-documents.html')+card('log','Wave Spawning Difficulty').replace(/<div data-slot><\/div>/,'')+'</div>',{h1:'System Design Logs',sub:'Iteration notes with the real numbers'});
 
 /* ---------- 3D art + contact ---------- */
-page('3d-art.html','3D Art - Yoav Stadler','3D art by Yoav Stadler: The Risen, Artisan\'s Desk, Sukuna\'s Malevolent Shrine, Forest Loner Diorama.','<div class="wrap">'+['risen','artisan','shrine','diorama'].map(id=>card(id,item(id).name)).join('')+'</div>',{h1:'3D Art',sub:'Blender &middot; Substance Painter &middot; Unity'});
+page('3d-art.html','3D Art - Yoav Stadler','3D art by Yoav Stadler: Gambling Robuddy, The Risen, Artisan\'s Desk, Sukuna\'s Malevolent Shrine, Forest Loner Diorama.','<div class="wrap">'+['robuddy','risen','artisan','shrine','diorama'].map(id=>card(id,item(id).name)).join('')+'</div>',{h1:'3D Art',sub:'Blender &middot; Substance Painter &middot; Unity'});
 page('contact.html','Contact - Yoav Stadler','Get in touch with Yoav Stadler.','<div class="wrap">'+R('raven')+'</div>',{h1:'Contact',sub:'Let\'s talk games'});
 fs.writeFileSync(path.join(OUT,'404.html'),fs.readFileSync(path.join(OUT,'index.html'),'utf8').replace(/<main>[\s\S]*<\/main>/,'<main><div class="wrap center" style="padding:80px 0"><h2>Page not found</h2><p><a class="btn" href="index.html">Back to the home page</a></p></div></main>'));
 console.log('built');

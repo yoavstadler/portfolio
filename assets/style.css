@@ -157,10 +157,9 @@ figcaption{text-align:center;font-size:13px;letter-spacing:.1em;text-transform:u
 .pf-logsplit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;align-items:center}
 .pf-logpic{border-radius:8px;overflow:hidden;background:#1b1c16}
 /* 3D art */
-.pf-model.two .pf-mv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .pf-mv figure{margin:0}
-.pf-mt{margin-top:18px}
-.pf-model.two .pf-mt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pf-mt{margin-top:22px}
+.pf-mt.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .pf-mt p{margin-top:0}
 /* contact */
 .pf-contact2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
@@ -192,14 +191,14 @@ figcaption{text-align:center;font-size:13px;letter-spacing:.1em;text-transform:u
   .bar nav{display:none;position:absolute;top:64px;left:0;right:0;background:#000;flex-direction:column;align-items:stretch;padding:8px 16px 16px}
   .bar.open nav{display:flex}
   .dd .menu{position:static;display:block;border:0;padding:0 0 0 14px}
-  .intro,.pf-top,.pf-story.two,.pf-logsplit,.pf-contact2,.skills,.pf-model.two .pf-mt{grid-template-columns:minmax(0,1fr)}
+  .intro,.pf-top,.pf-story.two,.pf-logsplit,.pf-contact2,.skills,.pf-mt.cols{grid-template-columns:minmax(0,1fr)}
   .gdds{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pf-grid{grid-template-columns:minmax(0,1fr)}
   .pf-media.tall{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card,.pf-card{padding:22px 18px}
 }
 @media (max-width:560px){
-  .gdds,.pf-media.grid,.pf-media.feature,.pf-model.two .pf-mv{grid-template-columns:minmax(0,1fr)}
+  .gdds,.pf-media.grid,.pf-media.feature{grid-template-columns:minmax(0,1fr)}
   .pf-media.feature figure:nth-child(n){grid-column:auto;grid-row:auto}
   .pf-media.feature figure:nth-child(3) .pf-mf{aspect-ratio:4/3}
   .pf-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -209,3 +208,32 @@ figcaption{text-align:center;font-size:13px;letter-spacing:.1em;text-transform:u
   .foot a{margin:0 14px 0 0}
 }
 @media (max-width:560px){.hero{height:150px;background-position:38% 50%}}
+
+/* 3D art: the pictures and the animation rotate in one presentation on top, the 3D viewer sits underneath */
+.pf-show{margin:0}
+.pf-sstage{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0e0f14}
+.pf-slide{position:absolute;inset:0;display:none;overflow:hidden;background:#0e0f14}
+.pf-slide.on,.pf-slide.out{display:block}
+.pf-slide.out{z-index:1}
+.pf-slide.on{z-index:2;animation:pfSlideIn .6s ease both}
+@keyframes pfSlideIn{from{opacity:0}to{opacity:1}}
+.pf-slide:before{content:"";position:absolute;inset:-40px;background:var(--bg) center/cover no-repeat;filter:blur(28px) brightness(.5)}
+.pf-slide>img{position:relative;display:block;width:100%;height:100%;object-fit:contain}
+.pf-vs:before{display:none}
+.pf-vs .pf-video{position:absolute;inset:0;aspect-ratio:auto;margin:0;border-radius:0}
+.pf-sa{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(15,15,20,.62);color:#fff;font:400 30px/1 var(--sans,sans-serif);padding:0 0 4px;cursor:pointer;opacity:0;transition:opacity .2s,background .15s}
+.pf-sa.prev{left:12px}.pf-sa.next{right:12px}
+.pf-sstage:hover .pf-sa,.pf-sa:focus-visible{opacity:1}
+.pf-sa:hover{background:var(--amber,#d9372b)}
+@media (hover:none){.pf-sa{opacity:.9}}
+.pf-thumbs{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.pf-st{position:relative;flex:0 1 128px;min-width:0;aspect-ratio:16/9;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#14161c;cursor:pointer;opacity:.62;transition:opacity .15s,border-color .15s}
+.pf-st:hover{opacity:.9}
+.pf-st.on{opacity:1;border-color:var(--amber,#d9372b)}
+.pf-st img{display:block;width:100%;height:100%;object-fit:cover}
+.pf-sp{position:absolute;left:50%;top:50%;width:0;height:0;margin:-8px 0 0 -5px;border-left:14px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;filter:drop-shadow(0 0 3px rgba(0,0,0,.7))}
+.pf-lab{margin:28px 0 10px;text-align:center;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#777}
+.pf-sfall{display:none!important}
+.pf-model .pf-mv,.pf-model .pf-mt{max-width:900px;margin-left:auto;margin-right:auto}
+.pf-model .pf-mt{margin-top:22px}
+.pf-model .pf-3d{width:100%}

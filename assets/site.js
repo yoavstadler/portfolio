@@ -11,7 +11,40 @@
     dt.forEach(function(d,n){d.addEventListener('click',function(){show(n);run()})});
     box.addEventListener('mouseenter',function(){clearInterval(t)});box.addEventListener('mouseleave',run);run()}
 
+
+  /* 3D art: rotating presentation of the pictures and the animation, above the 3D viewer */
+  function showLoad(sh){sh.querySelectorAll('img[data-src]').forEach(function(im){im.src=im.getAttribute('data-src');im.removeAttribute('data-src')})}
+  function showGo(sh,i){
+    var sl=sh.querySelectorAll('.pf-slide'),n=sl.length,c=+sh.getAttribute('data-cur');
+    i=(i+n)%n;if(i===c)return;
+    showLoad(sh);
+    var old=sl[c],nw=sl[i];
+    /* leaving a video that was started: stop it, and show its picture again when the visitor comes back */
+    old.querySelectorAll('iframe').forEach(function(f){var v=f.closest('.pf-video');if(!v||!v.classList.contains('played'))return;
+      f.setAttribute('data-real',f.getAttribute('src'));f.src='about:blank';v.classList.remove('played')});
+    nw.querySelectorAll('iframe[data-real]').forEach(function(f){f.src=f.getAttribute('data-real');f.removeAttribute('data-real')});
+    old.classList.remove('on');old.classList.add('out');setTimeout(function(){old.classList.remove('out')},650);
+    nw.classList.add('on');sh.setAttribute('data-cur',i);
+    sh.querySelectorAll('.pf-st').forEach(function(b,k){b.classList.toggle('on',k===i)})}
+  var shows=document.querySelectorAll('.pf-show');
+  if(shows.length){
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){showLoad(e.target);io.unobserve(e.target)}})},{rootMargin:'400px'});shows.forEach(function(sh){io.observe(sh)})}
+    else shows.forEach(showLoad);
+    var motion=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)');
+    setInterval(function(){
+      if(document.hidden||(motion&&motion.matches))return;
+      shows.forEach(function(sh){
+        if(sh.getAttribute('data-auto')!=='1')return;
+        var r=sh.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)return;
+        if(sh.matches(':hover')||sh.contains(document.activeElement))return;
+        var sl=sh.querySelectorAll('.pf-slide'),n=sl.length,c=+sh.getAttribute('data-cur'),j=c,k=0;
+        do{j=(j+1)%n;k++}while(sl[j].classList.contains('pf-vs')&&k<n);   /* the rotation shows pictures only; a video is opened by the visitor */
+        if(!sl[j].classList.contains('pf-vs'))showGo(sh,j)})},4500)}
+
   document.addEventListener('click',function(e){
+    var sa=e.target.closest('.pf-sa,.pf-st');
+    if(sa){var sh=sa.closest('.pf-show'),c=+sh.getAttribute('data-cur');sh.setAttribute('data-auto','0');   /* the visitor took over: stop rotating by itself */
+      showGo(sh,sa.classList.contains('pf-st')?+sa.getAttribute('data-i'):c+(sa.classList.contains('next')?1:-1));return}
     /* YouTube, Vimeo and Sketchfab load only when asked for */
     var b=e.target.closest('button.lazy');
     if(b){var f=document.createElement('iframe');f.src=b.getAttribute('data-src')+(b.getAttribute('data-src').indexOf('?')>-1?'&':'?')+'autostart=1&autoplay=1';

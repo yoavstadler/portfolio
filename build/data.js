@@ -133,22 +133,43 @@
   /* ---------- 3D art ---------- */
   /* thumb = the model's own preview picture on Sketchfab (shown on the "Load 3D model" box) */
   var SKFB='https://media.sketchfab.com/models/';
-  function model(id,name,uid,thumb,text,extra){
+  /* show = the pictures and animation of a model, in the order they rotate: 'DriveId' (or a path) for a picture, {drive:'DriveId',poster:'assets/...',label:'Animation'} for a Drive video, {html:'<figure>..</figure>',thumb:'..',label:'..'} for any other player.
+     They sit in one rotating presentation above the 3D viewer, so the best angles come first and the viewer shows how it was made. */
+  function pic(x,w){return /[\/.]/.test(x)?x:IMG(x,w)}
+  function showcase(name,show){
+    var st='',th='',fb='';
+    show.forEach(function(s,i){
+      var on=i?'':' on',lab=s.label||('View '+(i+1)),vid=!!(s.drive||s.html),thumb=s.thumb||s.poster||s;
+      if(s.drive||s.html){
+        var h=s.drive?drv(s.drive,name+' - '+lab.toLowerCase(),s.poster):s.html,k=h.indexOf('<p class="pf-vfall">');
+        st+='<div class="pf-slide pf-vs'+on+'">'+(k>-1?h.slice(0,k):h)+'</div>';
+        if(k>-1)fb+=h.slice(k).replace('class="pf-vfall"','class="pf-vfall pf-sfall" data-for="'+i+'"');
+      }else{
+        var u=pic(s,1600);
+        st+='<div class="pf-slide'+on+'" style="--bg:url('+u+')"><img '+(i?'data-src':'src')+'="'+u+'" alt="'+esc(name+' - view '+(i+1))+'"></div>'}
+      th+='<button type="button" class="pf-st'+on+'" data-i="'+i+'" aria-label="Show '+esc(lab)+'"><img src="'+pic(thumb,360)+'" alt="" loading="lazy">'+(vid?'<i class="pf-sp"></i>':'')+'</button>'});
+    var many=show.length>1;
+    return '<div class="pf-show'+(many?'':' one')+'" data-auto="'+(many?1:0)+'" data-cur="0"><div class="pf-sstage">'+st+(many?'<button type="button" class="pf-sa prev" aria-label="Previous">&lsaquo;</button><button type="button" class="pf-sa next" aria-label="Next">&rsaquo;</button>':'')+'</div>'+
+      (many?'<div class="pf-thumbs">'+th+'</div>':'')+fb+'</div>'}
+  function model(id,name,uid,thumb,text,show){
     return {id:id,name:name,tag:'3D',render:function(){
       var viewer='<div class="pf-3d"><iframe title="'+esc(name)+' - 3D model" data-thumb="'+SKFB+uid+'/thumbnails/'+thumb+'" src="https://sketchfab.com/models/'+uid+'/embed" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe></div>';
-      /* the viewer (and the animation, when there is one) on top at the same size, the text underneath at the same width */
-      return badges(['Blender','Substance Painter'].concat(extra?['Unity']:[]))+
-      '<div class="pf-model'+(extra?' two':'')+'"><div class="pf-mv">'+(extra?'<figure>'+viewer+'<figcaption>3D model</figcaption></figure>'+extra:viewer)+'</div>'+
-      '<div class="pf-mt">'+paras([].concat(text))+'</div></div>'}}
+      var t=[].concat(text);
+      return badges(['Blender','Substance Painter'].concat(show?['Unity']:[]))+
+      '<div class="pf-model"><div class="pf-mv">'+(show?showcase(name,show)+'<div class="pf-lab">Explore the model in 3D</div>':'')+viewer+'</div>'+
+      '<div class="pf-mt'+(t.length>1?' cols':'')+'">'+paras(t)+'</div></div>'}}
   }
   var art=[
     model('robuddy','Gambling Robuddy','4a99ecf45ff34b4883b108509dc871d4','cb9b632429364e7887e51bc4db8c1895/c5891164fa6c49aa81e861f4b787f461.jpeg',['A rigged and animated casino dealer robot, made for a "Robuddy" assignment: a friendly helper robot for an alternate sitcom-era world, with a clear use and nothing scary about it.','It has five animations and is my first project textured with a full PBR workflow. Modeled in Blender, textured in Substance Painter, shown in Unity.'],
-      '<figure>'+drv('10BxLUJS0wEgpqEAdm40weFFR5osxMQWA','Gambling Robuddy - animation preview','assets/media/robuddy-poster.jpg').replace('class="pf-video"','class="pf-video pf-anim"').replace('</div><p class="pf-vfall">','</div><figcaption>Animation preview</figcaption><p class="pf-vfall">')+'</figure>'),
+      ['1W6D_m1CuFaYiDw4JISky-94yABsrvkZ5','158sIyJhMNqjoLj0TWYOGRoP2agA2frCq','1yoa-13cs9s20rq3tuA4GyCmqTWIQHdpO','15eZbU_WCg--bVFYTwM7NPtGH8a4v5leS',
+       {drive:'10BxLUJS0wEgpqEAdm40weFFR5osxMQWA',poster:'assets/media/robuddy-poster.jpg',label:'Animation'}]),
     model('risen','The Risen','32d7c5aa69764cd2ae5448291b02e1d6','b0714e96268d4578856df80d47b1359e/43246f58402c407ea7646d2794c14285.jpeg',['An RTS building of an artificial sun for the Solthari, a light-worshipping faction whose magic fades as clouds cut off their mountain peak - an engineered replacement light source built to sustain their civilization.','Built to the assignment\'s faction brief (Art Nouveau and Greek-inspired, gold and crystal) with building and upgrade animations across three growth stages. Modeled and animated in Blender, textured in Substance Painter, rendered in Unity.'],
-      '<figure><div class="pf-video pf-anim"><iframe data-thumb="'+SKFB+'32d7c5aa69764cd2ae5448291b02e1d6/thumbnails/b0714e96268d4578856df80d47b1359e/43246f58402c407ea7646d2794c14285.jpeg" src="https://player.vimeo.com/video/1229128149?title=0&byline=0&portrait=0&playsinline=1" title="The Risen - animation preview" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div><figcaption>Animation preview</figcaption>'+vfall('https://vimeo.com/1229128149','Vimeo')+'</figure>'),
-    model('artisan','Artisan\'s Desk','cc616b54e5d6402aaf18d8e93a4bf591','78f27fd078924c609d2cd77d481facbc/5a1cbd5449da4773b6aa97ac3f9a94aa.jpeg','A low-poly prop set built from a randomized assignment prompt - profession: noble jeweler. Framed as a workspace for a jeweler in service of the Medici family, crafting the ornate, poisoned jewelry the family was rumored to use against political rivals. Modeled in Blender, textured in Substance Painter. Fully rotatable model above.'),
-    model('shrine','Sukuna\'s Malevolent Shrine','4ff07e3f657f48d69266234b3b9cd504','342b1fd0d1e74ca6990cf3c566ba4d50/4ce604fec2db4a82bbdf59437e749309.jpeg','A fan reinterpretation of Sukuna\'s domain expansion from Jujutsu Kaisen - built to explore mood, silhouette, and scale rather than a 1:1 recreation. Modeled in Blender, textured in Substance Painter. Fully rotatable model above.'),
-    model('diorama','Forest Loner Diorama','05b1d069e8114ab1af736deaf7051116','7b790cde5cb74b60a2f58d4acd1b8a66/fc7f2ca5b22749bcabd476295e22f093.jpeg','A full narrative environment diorama - an isolated hunting cabin in an autumn forest, populated with wildlife, vehicles, and scattered storytelling props. Modeled in Blender, textured in Substance Painter. Fully rotatable model above.')
+      [{html:'<div class="pf-video"><iframe data-thumb="'+SKFB+'32d7c5aa69764cd2ae5448291b02e1d6/thumbnails/b0714e96268d4578856df80d47b1359e/43246f58402c407ea7646d2794c14285.jpeg" src="https://player.vimeo.com/video/1229128149?title=0&byline=0&portrait=0&playsinline=1" title="The Risen - animation preview" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>'+vfall('https://vimeo.com/1229128149','Vimeo'),label:'Animation'}]),
+    model('artisan','Artisan\'s Desk','cc616b54e5d6402aaf18d8e93a4bf591','78f27fd078924c609d2cd77d481facbc/5a1cbd5449da4773b6aa97ac3f9a94aa.jpeg','A low-poly prop set built from a randomized assignment prompt - profession: noble jeweler. Framed as a workspace for a jeweler in service of the Medici family, crafting the ornate, poisoned jewelry the family was rumored to use against political rivals. Modeled in Blender, textured in Substance Painter, lit in Unity.',
+      ['1Q-VkvNMDoxWBLQdGAaJ8nSVj1odLJYJm','1tKPLcvk_XY2K2OdVEbIR1TlQPmltQRsp']),
+    model('shrine','Sukuna\'s Malevolent Shrine','4ff07e3f657f48d69266234b3b9cd504','342b1fd0d1e74ca6990cf3c566ba4d50/4ce604fec2db4a82bbdf59437e749309.jpeg','A fan reinterpretation of Sukuna\'s domain expansion from Jujutsu Kaisen - built to explore mood, silhouette, and scale rather than a 1:1 recreation. Modeled in Blender, textured in Substance Painter, lit in Unity.',
+      ['1WUFcuEWmKKhiUel3tgZEG8501yGdhJ3u','1QSHtsEDuGqqnaCkMSVVsohovbE2Lgf9W','1hemNvsTRR1uixdDECogSHFOtr1FaqHez']),
+    model('diorama','Forest Loner Diorama','05b1d069e8114ab1af736deaf7051116','7b790cde5cb74b60a2f58d4acd1b8a66/fc7f2ca5b22749bcabd476295e22f093.jpeg','A full narrative environment diorama - an isolated hunting cabin in an autumn forest, populated with wildlife, vehicles, and scattered storytelling props. Modeled in Blender, textured in Substance Painter.')
   ];
 
   /* ---------- about ---------- */

@@ -169,7 +169,8 @@
       ['1Q-VkvNMDoxWBLQdGAaJ8nSVj1odLJYJm','1tKPLcvk_XY2K2OdVEbIR1TlQPmltQRsp']),
     model('shrine','Sukuna\'s Malevolent Shrine','4ff07e3f657f48d69266234b3b9cd504','342b1fd0d1e74ca6990cf3c566ba4d50/4ce604fec2db4a82bbdf59437e749309.jpeg','A fan reinterpretation of Sukuna\'s domain expansion from Jujutsu Kaisen - built to explore mood, silhouette, and scale rather than a 1:1 recreation. Modeled in Blender, textured in Substance Painter, lit in Unity.',
       ['1WUFcuEWmKKhiUel3tgZEG8501yGdhJ3u','1QSHtsEDuGqqnaCkMSVVsohovbE2Lgf9W','1hemNvsTRR1uixdDECogSHFOtr1FaqHez']),
-    model('diorama','Forest Loner Diorama','05b1d069e8114ab1af736deaf7051116','7b790cde5cb74b60a2f58d4acd1b8a66/fc7f2ca5b22749bcabd476295e22f093.jpeg','A full narrative environment diorama - an isolated hunting cabin in an autumn forest, populated with wildlife, vehicles, and scattered storytelling props. Modeled in Blender, textured in Substance Painter.')
+    model('diorama','Forest Loner Diorama','05b1d069e8114ab1af736deaf7051116','7b790cde5cb74b60a2f58d4acd1b8a66/fc7f2ca5b22749bcabd476295e22f093.jpeg','A full narrative environment diorama - an isolated hunting cabin in an autumn forest, populated with wildlife, vehicles, and scattered storytelling props. Modeled in Blender, textured in Substance Painter.',
+      ['1t0MO1Wl8jW-iod_5QBpA83oxxRLMd9er','1xqPeclO74fA7M72Vf5smMVxwQpGpaSl7','1Sm8eJdQWUa-U2X84s9fBHM2gM54M5KDQ'])
   ];
 
   /* ---------- about ---------- */

@@ -8,7 +8,7 @@ src=src.replace(/window\.PF_DATA=\{/,'window.PF_EXTRA={fanNote:fanNote};window.P
 global.window={};eval(src);
 const S=window.PF_DATA.sections,X=window.PF_EXTRA,CV=window.PF_DATA.cv;
 const item=id=>{for(const k in S)for(const it of S[k].items)if(it.id===id)return it;throw new Error('no item '+id)};
-const V='3';
+const V='4';
 
 /* Workshop links (#section/item) -> classic pages */
 const PAGE={bigred:'game-jams.html#bigred',clockout:'game-jams.html#clockout',bumping:'student-games.html#bumping',warped:'student-games.html#warped',worldly:'student-games.html#worldly',shipped:'shipped-games.html',

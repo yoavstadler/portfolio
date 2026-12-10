@@ -147,7 +147,7 @@
       }else{
         var u=pic(s,1600);
         st+='<div class="pf-slide'+on+'" style="--bg:url('+u+')"><img '+(i?'data-src':'src')+'="'+u+'" alt="'+esc(name+' - view '+(i+1))+'"></div>'}
-      th+='<button type="button" class="pf-st'+on+'" data-i="'+i+'" aria-label="Show '+esc(lab)+'"><img src="'+pic(thumb,360)+'" alt="" loading="lazy">'+(vid?'<i class="pf-sp"></i>':'')+'</button>'});
+      var tu=pic(thumb,360);th+='<button type="button" class="pf-st'+on+'" data-i="'+i+'" style="--bg:url('+tu+')" aria-label="Show '+esc(lab)+'"><img src="'+tu+'" alt="" loading="lazy">'+(vid?'<i class="pf-sp"></i>':'')+'</button>'});
     var many=show.length>1;
     return '<div class="pf-show'+(many?'':' one')+'" data-auto="'+(many?1:0)+'" data-cur="0"><div class="pf-sstage">'+st+(many?'<button type="button" class="pf-sa prev" aria-label="Previous">&lsaquo;</button><button type="button" class="pf-sa next" aria-label="Next">&rsaquo;</button>':'')+'</div>'+
       (many?'<div class="pf-thumbs">'+th+'</div>':'')+fb+'</div>'}

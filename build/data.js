@@ -154,7 +154,7 @@
   function model(id,name,uid,thumb,text,show){
     return {id:id,name:name,tag:'3D',render:function(){
       var viewer='<div class="pf-3d"><iframe title="'+esc(name)+' - 3D model" data-thumb="'+SKFB+uid+'/thumbnails/'+thumb+'" src="https://sketchfab.com/models/'+uid+'/embed" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe></div>';
-      var t=[].concat(text);
+      var t=[[].concat(text).join(' ')];   /* one paragraph: the sentences are not split over columns */
       return badges(['Blender','Substance Painter'].concat(show?['Unity']:[]))+
       '<div class="pf-model"><div class="pf-mv">'+(show?showcase(name,show)+'<div class="pf-lab">Explore the model in 3D</div>':'')+viewer+'</div>'+
       '<div class="pf-mt'+(t.length>1?' cols':'')+'">'+paras(t)+'</div></div>'}}

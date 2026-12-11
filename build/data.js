@@ -6,7 +6,7 @@
   var PREV=function(id){return 'https://drive.google.com/file/d/'+id+'/preview'};
   var DL=function(id){return 'https://drive.google.com/uc?export=download&id='+id};
   var WEEBLY='https://yoavstadler.weebly.com/uploads/1/5/3/9/153988856/';
-  var CV='assets/Yoav-Stadler-CV.pdf';
+  var CV='https://drive.google.com/file/d/1i06O5ROfzLF3q-SL2SiW7vJx6uy4qYLX/view?usp=sharing';
 
   function badges(a){return '<div class="pf-badges">'+a.map(function(b,i){return '<span class="pf-badge'+(i?' ghost':'')+'">'+esc(b)+'</span>'}).join('')+'</div>'}
   function meta(a){return '<dl class="pf-meta">'+a.map(function(m){

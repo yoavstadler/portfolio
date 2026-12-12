@@ -30,6 +30,7 @@ const DL=id=>'https://drive.google.com/uc?export=download&id='+id;
 const YTI=id=>'https://img.youtube.com/vi/'+id+'/maxresdefault.jpg';
 const EMAIL='yoav.stadler@gmail.com',LINKEDIN='https://www.linkedin.com/in/yoav-stadler',SKETCHFAB='https://sketchfab.com/Yoav_Stadler';
 const ext='target="_blank" rel="noopener"';
+const MAIN='https://yoavstadler.github.io/';
 
 /* ---------- projects, in the order a System Designer recruiter should see them ---------- */
 const GAMES=[
@@ -57,10 +58,10 @@ function page(file,title,desc,body){
   '<link rel="stylesheet" href="assets/style.css?v='+V+'">\n</head>\n<body>\n'+
   '<header class="top"><div class="wrap topin"><a class="brand" href="index.html"><b>Yoav Stadler</b><span>Game &amp; Systems Designer</span></a>'+
   '<button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>'+
-  '<nav class="nav">'+nav+'<a class="cvbtn" href="'+CV+'" '+ext+'>CV</a></nav></div></header>\n'+
+  '<nav class="nav">'+nav+'<a class="mainbtn" href="'+MAIN+'">Main site <span aria-hidden="true">&nearr;</span></a><a class="cvbtn" href="'+CV+'" '+ext+'>CV</a></nav></div></header>\n'+
   '<main>\n'+body+'\n</main>\n'+
   '<footer class="foot"><div class="wrap footin"><div><b>Yoav Stadler</b><span>Game &amp; Systems Designer &middot; Kortrijk, Belgium</span></div>'+
-  '<div class="flinks"><a href="mailto:'+EMAIL+'">'+EMAIL+'</a><a href="'+LINKEDIN+'" '+ext+'>LinkedIn</a><a href="'+SKETCHFAB+'" '+ext+'>Sketchfab</a><a href="'+CV+'" '+ext+'>CV (PDF)</a></div></div></footer>\n'+
+  '<div class="flinks"><a href="mailto:'+EMAIL+'">'+EMAIL+'</a><a href="'+LINKEDIN+'" '+ext+'>LinkedIn</a><a href="'+SKETCHFAB+'" '+ext+'>Sketchfab</a><a href="'+CV+'" '+ext+'>CV (PDF)</a><a href="'+MAIN+'">Main site (Workshop) &nearr;</a></div></div></footer>\n'+
   '<div class="viewer" hidden><div class="vbox"><button class="vclose" aria-label="Close">&times;</button><iframe title="Document" allow="autoplay"></iframe></div></div>\n'+
   '<div class="lightbox" hidden><button class="vclose" aria-label="Close">&times;</button><img alt=""><p></p></div>\n'+
   '<script src="assets/site.js?v='+V+'"></script>\n</body>\n</html>\n';
@@ -100,7 +101,7 @@ page('index.html','Yoav Stadler - Game &amp; Systems Designer','Portfolio of Yoa
   '<p>My design process starts with how players actually behave. The systems come after, not the other way around.</p>'+
   '<div class="btns"><a class="btn" href="#work">See my work</a><a class="btn ghost" href="'+CV+'" '+ext+'>View CV (PDF)</a></div></div>'+
   '<div class="heropic"><img src="assets/media/portrait.jpg" alt="Yoav Stadler" width="900" height="1200"></div></div>'+
-  '<div class="wrap"><ul class="facts"><li><b>8</b><span>shipped mobile titles</span></li><li><b>5</b><span>student and jam games</span></li><li><b>6</b><span>fan GDDs and a systems log</span></li><li><b>5</b><span>3D models</span></li></ul></div></section>'+
+  '<div class="wrap"><ul class="facts"><li><b>8</b><span>shipped mobile titles</span></li><li><b>5</b><span>student and jam games</span></li><li><b>7</b><span>design documents</span></li><li><b>2</b><span>games as Game Lead</span></li></ul></div></section>'+
   '<section class="sec" id="work"><div class="wrap"><div class="sechead"><h2>Selected work</h2><p>Roles first, then the game. Each project page has the full breakdown: team, contributions and design decisions.</p></div>'+rows.map(row).join('')+'</div></section>'+
   '<section class="sec alt"><div class="wrap"><div class="sechead split"><div><h2>Design documents</h2><p>How I think on paper: iteration logs with the real numbers, and breakdowns of games I admire.</p></div><a class="more" href="design-docs.html">All documents <span aria-hidden="true">&rarr;</span></a></div>'+
   '<div class="doccards"><a class="doccard" href="design-docs.html#log"><img src="assets/media/brlr-wave-chart.jpg" alt="" loading="lazy"><div>'+label('Systems design log')+'<h3>Wave Spawning Difficulty</h3><p>Fixing a broken difficulty curve during a game jam, with the tuning values behind every change.</p></div></a>'+

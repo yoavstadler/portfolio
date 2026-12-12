@@ -64,6 +64,8 @@ p{margin:0 0 1em}
 
 /* sections */
 .sec{padding:96px 0}
+.sec.reel{padding-bottom:24px}
+.reelbox{max-width:980px}
 .sec.alt{background:var(--s1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .sechead{margin-bottom:44px;max-width:760px}
 .sechead p{color:var(--mut);margin:0}

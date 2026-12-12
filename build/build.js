@@ -54,6 +54,8 @@ function page(file,title,desc,body){
   const nav=NAV.map(n=>{const on=n[0]===file||(n[2]&&n[2].includes(file)&&file!=='index.html');return '<a href="'+n[0]+'"'+(on?' aria-current="page"':'')+'>'+n[1]+'</a>'}).join('');
   const html='<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'+
   '<title>'+title+'</title>\n<meta name="description" content="'+desc+'">\n'+
+  /* SEO: the classic home points search engines at the main Workshop site (so Google shows that one first for 'Yoav Stadler'); every other page is its own canonical; the 404 page stays out of search */
+  (file==='404.html'?'<meta name="robots" content="noindex">\n':'<link rel="canonical" href="'+(file==='index.html'?MAIN:MAIN+'portfolio/'+file)+'">\n')+
   '<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>\n'+
   '<link rel="stylesheet" href="assets/style.css?v='+V+'">\n</head>\n<body>\n'+
   '<header class="top"><div class="wrap topin"><a class="brand" href="index.html"><b>Yoav Stadler</b><span>Game &amp; Systems Designer</span></a>'+

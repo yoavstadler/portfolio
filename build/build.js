@@ -6,7 +6,7 @@
    the raw content (role, team, contributions, pictures...), so this site can lay it out in its own way. */
 const fs=require('fs'),path=require('path');
 const OUT=path.join(__dirname,'..');
-const V='6';
+const V='7';
 let src=fs.readFileSync(path.join(__dirname,'data.js'),'utf8');
 const HOOK=`
   project=function(o){return o};
@@ -150,7 +150,7 @@ function artBlock(a){const r=a.raw,show=r.show;
     if(s.html){const vm=s.html.match(/player\.vimeo\.com\/video\/(\d+)/);if(vm)return '<figure><div class="vid"><button type="button" class="lazy" data-src="https://player.vimeo.com/video/'+vm[1]+'?title=0&byline=0&portrait=0&autoplay=1" data-title="'+esc(a.name)+' - animation" style="background-image:url('+IMG(show[0].poster||show[0])+')" aria-label="Play '+esc(a.name)+' animation"><span><i></i>Play animation</span></button></div><figcaption>Animation</figcaption></figure>'}
     return ''});
   return '<section class="model" id="'+a.id+'"><div class="mhead"><div>'+label('Blender &middot; Substance Painter'+(/Unity/.test(r.text)?' &middot; Unity':''))+'<h2>'+esc(a.name)+'</h2></div><p>'+r.text+'</p></div>'+
-    '<div class="mtop">'+tiles[0]+'<figure class="skf"><div class="vid sk"><button type="button" class="lazy" data-src="https://sketchfab.com/models/'+r.uid+'/embed?autostart=1" data-title="'+esc(a.name)+' - 3D model" data-allow="autoplay; fullscreen; xr-spatial-tracking" style="background-image:url('+SKFB+r.uid+'/thumbnails/'+r.thumb+')" aria-label="Load the 3D model of '+esc(a.name)+'"><span><i></i>Explore in 3D</span></button></div><figcaption>Interactive 3D model (Sketchfab)</figcaption></figure></div>'+
+    '<div class="mtop">'+tiles[0]+'<figure class="skf"><div class="vid sk"><button type="button" class="lazy" data-src="https://sketchfab.com/models/'+r.uid+'/embed?autostart=1" data-title="'+esc(a.name)+' - 3D model" data-allow="autoplay; fullscreen; xr-spatial-tracking" style="background-image:url('+SKFB+r.uid+'/thumbnails/'+r.thumb+')" aria-label="Load the 3D model of '+esc(a.name)+'"><span><i></i>Explore in 3D</span></button></div><figcaption>Interactive 3D model &middot; <a href="https://sketchfab.com/3d-models/'+r.uid+'" '+ext+'>Open on Sketchfab &nearr;</a></figcaption></figure></div>'+
     (tiles.length>1?'<div class="mrest">'+tiles.slice(1).join('')+'</div>':'')+'</section>'}
 page('3d-art.html','3D Art - Yoav Stadler','3D art by Yoav Stadler: Gambling Robuddy, The Risen, Artisan\'s Desk, Sukuna\'s Malevolent Shrine, Forest Loner Diorama.',
   '<header class="phead wrap">'+label('Blender &middot; Substance Painter &middot; Unity')+'<h1>3D Art</h1><p class="lead">Props, buildings and dioramas, each built to a brief. Every model can be explored in 3D on Sketchfab.</p>'+

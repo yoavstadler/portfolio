@@ -6,11 +6,12 @@
   var PREV=function(id){return 'https://drive.google.com/file/d/'+id+'/preview'};
   var DL=function(id){return 'https://drive.google.com/uc?export=download&id='+id};
   var WEEBLY='https://yoavstadler.weebly.com/uploads/1/5/3/9/153988856/';
-  var CV='https://drive.google.com/file/d/1i06O5ROfzLF3q-SL2SiW7vJx6uy4qYLX/view?usp=sharing';
+  var CV='https://drive.google.com/file/d/1i06O5ROfzLF3q-SL2SiW7vJx6uy4qYLX/view?usp=sharing';   /* new CV (Dec 2026) on Google Drive - the same link is used on the classic site and Weebly */
 
   function badges(a){return '<div class="pf-badges">'+a.map(function(b,i){return '<span class="pf-badge'+(i?' ghost':'')+'">'+esc(b)+'</span>'}).join('')+'</div>'}
   function meta(a){return '<dl class="pf-meta">'+a.map(function(m){
-    return '<div><dt>'+esc(m[0])+'</dt><dd>'+esc(m[1])+'</dd></div>'}).join('')+'</dl>'}
+    var v=Array.isArray(m[1])?'<span class="pf-team">'+m[1].map(function(x){return '<span>'+esc(x[0])+(x[1]?' <small>'+esc(x[1])+'</small>':'')+'</span>'}).join('')+'</span>':esc(m[1]);
+    return '<div'+(m[2]?' class="pf-mw"':'')+'><dt>'+esc(m[0])+'</dt><dd>'+v+'</dd></div>'}).join('')+'</dl>'}
   /* items: [driveId, caption] or [driveId, caption, linkUrl, linkText] */
   function shots(items,alt){return '<div class="pf-shots'+(items.length===1?' one':'')+'">'+items.map(function(x,i){
     var img='<img src="'+IMG(x[0],1600)+'" alt="'+esc(x[1]||alt+' screenshot '+(i+1))+'" loading="lazy">';
@@ -29,6 +30,8 @@
   function yt(id,t){return '<div class="pf-video"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" title="'+esc(t)+'" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'+vfall('https://www.youtube.com/watch?v='+id,'YouTube')}
   /* p = optional preview picture (a file of ours such as assets/posters/x.jpg, or a Drive picture id), used when Google's own frame from the video is black. Always a still picture, never a GIF. */
   function drv(id,t,p){return '<div class="pf-video"><iframe class="pf-drive"'+(p?' data-poster="'+p+'"':'')+' src="'+PREV(id)+'" title="'+esc(t)+'" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>'+vfall('https://drive.google.com/file/d/'+id+'/view','Google Drive')}
+  /* a video file hosted on this site (assets/media/...): the browser's own player, so ONE click plays it; nothing downloads before that click except the poster */
+  function mp4(src,t,poster){return '<div class="pf-video pf-own"><video controls playsinline preload="none"'+(poster?' poster="'+poster+'"':'')+' title="'+esc(t)+'"><source src="'+src+'" type="video/mp4"></video><button type="button" class="pf-vplay" aria-label="Play '+esc(t)+'"><span><i></i>Play video</span></button></div>'}
   /* itch.io card built here (no iframe): itch.io's own embed widget answers "429 Too Many Requests" when a few of them load at once */
   var ITCH={5032761:'https://yoavstad.itch.io/big-red-little-red',5095025:'https://tijmendc.itch.io/clock-out',5128382:'https://morose-interactive.itch.io/bumping-mayham'};
   function itch(id,t){return '<a class="pf-itchcard" href="'+ITCH[id]+'" target="_blank" rel="noopener"><span class="pf-itchtxt"><strong>'+esc(t)+'</strong><small>Playable in your browser on itch.io</small></span><span class="pf-itchbtn">Play on itch.io</span></a>'}
@@ -39,12 +42,15 @@
     return '<a class="pf-btn'+(b.g?' ghost':'')+'" href="'+b.u+'"'+(b.go?'':' target="_blank" rel="noopener"')+'>'+b.t+'</a>'}).join('')+'</div>'}
   function paras(a){return a.map(function(p){return '<p>'+p+'</p>'}).join('')}
 
-  /* card order: trailer (or placeholder) first with the facts and my contributions beside it, then the pictures, then the description.
-     Every project uses the same blocks in the same order, so the cards line up with each other. */
+  /* card order: trailer (or placeholder) first, the same size as a 3D model's main picture; under it my contributions (left) with the facts in a side column (right);
+     then the pictures, then the description. Every project uses the same blocks in the same order, so the cards line up with each other. */
   function project(o){
-    var facts=o.meta;
+    /* Same grid on every game: Type | School/Jam, Role (full row), Engine | Duration, Team (full row) */
+    var facts=o.meta.filter(function(m){return m[0]!=='Team'}).map(function(m){return m.slice()}),team=o.meta.filter(function(m){return m[0]==='Team'})[0];
+    facts.forEach(function(m){if(m[0]==='Role')m[2]=1});
+    if(team)facts.push([team[0],team[1],1]);
     return badges(o.badges)+
-      '<div class="pf-top"><div class="pf-top-v">'+(o.video||soon())+'</div><div class="pf-top-s">'+meta(facts)+did(o.did)+btns(o.btns)+'</div></div>'+
+      '<div class="pf-top"><div class="pf-top-v">'+(o.video||soon())+'</div><div class="pf-top-s"><div class="pf-top-d">'+did(o.did)+btns(o.btns)+'</div>'+meta(facts)+'</div></div>'+
       (o.shots||'')+
       '<div class="pf-story'+(o.callout?' two':'')+'"><div class="pf-desc">'+paras(o.text)+'</div>'+(o.callout?callout(o.callout):'')+'</div>'}
 
@@ -63,37 +69,37 @@
   var games=[
     {id:'bigred',name:'Big Red, Little Red',tag:'Jam',render:function(){return project({
       badges:['Game jam - Mini Jame Gam #59','Trailer','Play in browser'],
-      meta:[['Type','Game jam'],['Role','Systems Designer, Programmer & 3D Artist'],['Team','4'],['Engine','Unity'],['Duration','2 days']],
-      shots:media([['1OUhREg6VNhH-YxSNvaEImn_hG0-3emX6','Enemy waves ramping up'],['1G99_ngCOning-J6H5561b0wFGgvAKZ2x',"Player's upgrade pool"],['assets/media/brlr-wave-chart.jpg','Wave difficulty curve','https://drive.google.com/file/d/17ti0blt8rceYqNd_v5MBtP4S3-yf9eCy/view','Read the doc &rarr;']],'Big Red, Little Red','feature'),video:drv('1lifCCPKVOt1xbB1htQqCfGNk6IhvKIID','Big Red, Little Red trailer'),
+      meta:[['Type','Game jam'],['Jam','Mini Jame Gam #59'],['Role','Systems Designer, Programmer & 3D Artist'],['Team',[['Pauline Leites'],['Johnathan Streit'],['Thor Deceuninck']]],['Engine','Unity'],['Duration','2 days']],
+      shots:media([['1OUhREg6VNhH-YxSNvaEImn_hG0-3emX6','Enemy waves ramping up'],['1G99_ngCOning-J6H5561b0wFGgvAKZ2x',"Player's upgrade pool"],['assets/media/brlr-wave-chart.jpg','Wave difficulty curve','https://drive.google.com/file/d/17ti0blt8rceYqNd_v5MBtP4S3-yf9eCy/view','Read the doc &rarr;']],'Big Red, Little Red','feature'),video:mp4('assets/media/bigred-trailer.mp4','Big Red, Little Red trailer','assets/media/bigred-poster.jpg'),
       text:['A 2-player local co-op action game. Little Red shoots and throws grenades, Big Red dashes and pushes enemies (and Little Red) around, and together they hold off escalating enemy waves.'],
       did:['Designed the core systems','Balanced each player\'s upgrade pool','Designed, balanced and programmed the enemies and the wave-difficulty curve','Programmed Little Red end to end'],
       btns:[{t:'Play on itch.io &rarr;',u:'https://yoavstad.itch.io/big-red-little-red'},{t:'Read the Systems Design Log &rarr;',u:'#docs/log',g:1,go:1}]})}},
     {id:'clockout',name:'Clock Out',tag:'Jam',render:function(){return project({
       badges:['Game jam - The Game Design','Trailer','Play in browser'],
-      meta:[['Type','University game jam'],['Role','Game & Systems Designer'],['Team','3'],['Engine','Unity'],['Duration','1.5 days']],
+      meta:[['Type','University game jam'],['Jam','The Game Design'],['Role','Game & Systems Designer'],['Team',[['Tijmen De Clercq'],['Dylan Bouckaert']]],['Engine','Unity'],['Duration','1.5 days']],
       shots:media([['1G4t1JqdsiA7ZnaL_0bhseZE0zYtRmSjH','Desk-calling'],['1hZnFNcZu5MiAHKRJ-cT03ds6ybDZtwQV','The Manager & phone-hand'],['assets/media/clockout-steal.gif','Stealing the door code'],['19L14RBBqT0zNP-FgrY_BuAr7APd0uto6','Level layout']],'Clock Out'),video:yt('Fz5CbVEgtMs','Clock Out trailer'),
       text:['A top-down stealth puzzle game. You\'re sneaking out of the office early using the one tool on your desk nobody suspects: an old rotary phone.','Dial a desk, make it ring, and watch coworkers walk over to answer it, clearing your path. Made with tijmenDC and bronzenkid.'],
       did:['Designed the desk-calling mechanic','Designed and balanced the Manager, who calls every 30 seconds to micromanage and comes for you if you don\'t answer','Designed the phone-hand, used to answer the Manager and hang up a wrong dial','Designed and balanced the level layout'],
       btns:[{t:'Play on itch.io &rarr;',u:'https://tijmendc.itch.io/clock-out'}]})}},
-    {id:'bumping',name:'Bumping Mayhem',tag:'School',render:function(){return project({
+    {id:'bumping',name:'Bumping Mayhem',tag:'University',render:function(){return project({
       badges:['Student game - Howest DAE','Trailer','Play in browser'],
-      meta:[['Type','School project'],['School','Howest DAE'],['Role','Game Lead & Lead Designer'],['Team','3'],['Engine','Unity'],['Duration','2 months']],
-      shots:media([['1kT9R-Nh_tJxOmiz1BHADCPT8s8LVQMSK','Power-up picks'],['1iL-bk2c6fMMnhC12fEN8hYpuj0qQKWLh','Wave start'],['assets/media/bumping-ramming.gif','Ramming enemies'],['1CcYqxa3JwhsoZTBzn2tJPdlfz091zp_m','Bubble shield']],'Bumping Mayhem'),video:drv('1A48kiYYDJ9Njw9wyQY-AtYR6cu7Ip7U-','Bumping Mayhem trailer','assets/posters/bumping-mayhem.jpg'),
+      meta:[['Type','School project'],['School','Howest DAE'],['Role','Game Lead & Lead Designer'],['Team',[['Tijmen De Clercq','Game Developer'],['Arne Meirlaen','UI/UX Designer']]],['Engine','Unity'],['Duration','2 months']],
+      shots:media([['1kT9R-Nh_tJxOmiz1BHADCPT8s8LVQMSK','Power-up picks'],['1iL-bk2c6fMMnhC12fEN8hYpuj0qQKWLh','Wave start'],['assets/media/bumping-ramming.gif','Ramming enemies'],['1CcYqxa3JwhsoZTBzn2tJPdlfz091zp_m','Bubble shield']],'Bumping Mayhem'),video:mp4('assets/media/bumping-trailer.mp4','Bumping Mayhem trailer','assets/posters/bumping-mayhem.jpg'),
       text:['A vehicular wave-defense game where the player rams, tricks, and power-ups their way through escalating enemy hordes to protect and repair a central objective.','Power-ups are tuned to scale exponentially, meaning specialization beats generalism: a deliberate risk/reward design.'],
       callout:['Playtesting revealed a core feel problem: enemies clustering on the objective meant the player kept accidentally hitting it when trying to ram enemies, killing momentum and punishing aggression.','My solution was a one-way bubble shield. Enemies push against it from outside, but the player drives through freely. This separated the collision domains cleanly and made aggressive play feel satisfying rather than frustrating.'],
       did:['Designed the exponential power-up system','Tuned enemy waves on a sine-wave difficulty curve, alternating pressure with breathing room','Designed the one-way bubble shield around the objective'],
       btns:[{t:'Play on itch.io &rarr;',u:'https://morose-interactive.itch.io/bumping-mayham'}]})}},
-    {id:'warped',name:'Warped',tag:'School',render:function(){return project({
+    {id:'warped',name:'Warped',tag:'University',render:function(){return project({
       badges:['Student game - The Open University','Trailer'],
-      meta:[['Type','School project'],['School','The Open University'],['Role','Game Lead & Lead Designer'],['Team','6'],['Engine','Unity'],['Duration','3 months']],
+      meta:[['Type','School project'],['School','The Open University'],['Role','Game Lead & Lead Designer'],['Team',[['Maya Antonovsky','Lead Game Designer, Narrative Designer'],['Yevgeny Shmulevich','Lead Game Developer'],['Eilon Perets','Game Developer, UI Designer'],['Chen Tsadok','3D Artist, Effects Specialist'],['Shahar Shtern','Lead 3D Artist, 3D Animator'],['Delphi Kasper','Sound Designer']]],['Engine','Unity'],['Duration','3 months']],
       shots:media([['1tHepYQ7QcCEzSu2EejyPYVNDJSto7iI0','Telekinesis'],['1cEQusbgiS5Lg6R9lB0ndDh1QL9ONgxGE','Gravity inversion'],['1U9EeL3zZRp1uopG0GofepLc-SvUgTCwP','Black hole'],['1G7Ajlwi3kFb2WezXwxX7S3E55BfUylum','Level layout: the space station']],'Warped'),video:yt('nLN4PbjdHUc','Warped trailer'),
       text:['A first-person sci-fi puzzle-action game built around physics-based powers: telekinesis, black hole projection, and gravity inversion.'],
       callout:['I designed gravity inversion as a puzzle tool rather than a combat ability.','Each level teaches the player a new spatial logic, so the level layouts were built around what the player can flip and move, not what they can shoot.'],
       did:['Owned the design of all core systems, mechanics and level layouts','Programmed the player\'s three powers: telekinesis, black hole and gravity inversion'],
       btns:[]})}},
-    {id:'worldly',name:'Worldly Adventures',tag:'School',render:function(){return project({
+    {id:'worldly',name:'Worldly Adventures',tag:'University',render:function(){return project({
       badges:['Student game - The Open University','Trailer'],
-      meta:[['Type','School project'],['School','The Open University'],['Role','Game Designer & Level Designer'],['Team','5'],['Engine','Unity'],['Duration','3 months']],
+      meta:[['Type','School project'],['School','The Open University'],['Role','Game Designer & Level Designer'],['Team',[['Dar Ger','Project Manager'],['Roni Maor','Game Designer & 3D Artist'],['Re\'em Mordechai','Lead 3D Artist & Animator'],['Yevgeny Shmulevich','Lead Game Developer']]],['Engine','Unity'],['Duration','3 months']],
       shots:media([['1QMJcCCjz9SZI57KtyAr8phkGfMpNgdM3','Levels across every world'],['1cIDk5IVo9ijNlP-lM60yEntrsGLFA4Kl','Maze level'],['assets/media/worldly-flyer.gif','Flyer mode'],['104POWJXZF0WBUqzLfCufXku3Ay_jyuf2','Characters x modes']],'Worldly Adventures','tall'),video:yt('E2PpPdDbcW8','Worldly Adventures trailer'),
       text:['A mobile arcade game with themed worlds that mixes vertical platforming and endless running across 10 to 12 levels.'],
       callout:['Every character has a unique ability in every game mode, laid out as a 2D character x mode matrix.','Each combination plays differently, while each new character or mode only adds one row or column of abilities to design.'],
@@ -140,7 +146,13 @@
     var st='',th='',fb='';
     show.forEach(function(s,i){
       var on=i?'':' on',lab=s.label||('View '+(i+1)),vid=!!(s.drive||s.html),thumb=s.thumb||s.poster||s;
-      if(s.drive||s.html){
+      if(s.loop){   /* a short silent video that plays and loops by itself, like a GIF but about 10x lighter */
+        var lp=pic(s.poster,1600);
+        st+='<div class="pf-slide pf-gif'+on+'" style="--bg:url('+lp+')"><video class="pf-loop" muted loop playsinline autoplay preload="'+(i?'none':'auto')+'" poster="'+lp+'" aria-label="'+esc(name+' - '+lab.toLowerCase())+'"><source src="'+s.loop+'" type="video/mp4"></video></div>';
+      }else if(s.gif){   /* an animated GIF shown like a picture (it rotates on like the others); until the GIF file exists the poster stands in for it */
+        var g=pic(s.gif),pp=pic(s.poster||s.gif,1600);
+        st+='<div class="pf-slide pf-gif'+on+'" style="--bg:url('+pp+')"><img '+(i?'data-src':'src')+'="'+g+'" alt="'+esc(name+' - '+lab.toLowerCase())+'" onerror="this.onerror=null;this.src=\''+pp+'\'" onload="this.classList.remove(\'broken\')"></div>';
+      }else if(s.drive||s.html){
         var h=s.drive?drv(s.drive,name+' - '+lab.toLowerCase(),s.poster):s.html,k=h.indexOf('<p class="pf-vfall">');
         st+='<div class="pf-slide pf-vs'+on+'">'+(k>-1?h.slice(0,k):h)+'</div>';
         if(k>-1)fb+=h.slice(k).replace('class="pf-vfall"','class="pf-vfall pf-sfall" data-for="'+i+'"');
@@ -161,10 +173,11 @@
   }
   var art=[
     model('robuddy','Gambling Robuddy','4a99ecf45ff34b4883b108509dc871d4','cb9b632429364e7887e51bc4db8c1895/c5891164fa6c49aa81e861f4b787f461.jpeg',['A rigged and animated casino dealer robot, made for a "Robuddy" assignment: a friendly helper robot for an alternate sitcom-era world, with a clear use and nothing scary about it.','It has five animations and is my first project textured with a full PBR workflow. Modeled in Blender, textured in Substance Painter, shown in Unity.'],
-      ['1W6D_m1CuFaYiDw4JISky-94yABsrvkZ5','158sIyJhMNqjoLj0TWYOGRoP2agA2frCq','1yoa-13cs9s20rq3tuA4GyCmqTWIQHdpO','15eZbU_WCg--bVFYTwM7NPtGH8a4v5leS',
-       {drive:'10BxLUJS0wEgpqEAdm40weFFR5osxMQWA',poster:'assets/media/robuddy-poster.jpg',label:'Animation'}]),
+      [{loop:'assets/media/robuddy-loop.mp4',poster:'assets/media/robuddy-poster.jpg',label:'Animation loop'},'1W6D_m1CuFaYiDw4JISky-94yABsrvkZ5','158sIyJhMNqjoLj0TWYOGRoP2agA2frCq','1yoa-13cs9s20rq3tuA4GyCmqTWIQHdpO','15eZbU_WCg--bVFYTwM7NPtGH8a4v5leS',
+       {html:mp4('assets/media/robuddy-animation.mp4','Gambling Robuddy - animation','assets/media/robuddy-poster.jpg'),thumb:'assets/media/robuddy-poster.jpg',label:'Animation'}]),
     model('risen','The Risen','32d7c5aa69764cd2ae5448291b02e1d6','b0714e96268d4578856df80d47b1359e/43246f58402c407ea7646d2794c14285.jpeg',['An RTS building of an artificial sun for the Solthari, a light-worshipping faction whose magic fades as clouds cut off their mountain peak - an engineered replacement light source built to sustain their civilization.','Built to the assignment\'s faction brief (Art Nouveau and Greek-inspired, gold and crystal) with building and upgrade animations across three growth stages. Modeled and animated in Blender, textured in Substance Painter, rendered in Unity.'],
-      [{html:'<div class="pf-video"><iframe data-thumb="'+SKFB+'32d7c5aa69764cd2ae5448291b02e1d6/thumbnails/b0714e96268d4578856df80d47b1359e/43246f58402c407ea7646d2794c14285.jpeg" src="https://player.vimeo.com/video/1229128149?title=0&byline=0&portrait=0&playsinline=1" title="The Risen - animation preview" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>'+vfall('https://vimeo.com/1229128149','Vimeo'),label:'Animation'}]),
+      [{loop:'assets/media/risen-loop.mp4',poster:'assets/media/risen-poster.jpg',label:'Animation loop'},
+       {html:'<div class="pf-video"><iframe data-thumb="'+SKFB+'32d7c5aa69764cd2ae5448291b02e1d6/thumbnails/b0714e96268d4578856df80d47b1359e/43246f58402c407ea7646d2794c14285.jpeg" src="https://player.vimeo.com/video/1229128149?title=0&byline=0&portrait=0&playsinline=1" title="The Risen - animation preview" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>'+vfall('https://vimeo.com/1229128149','Vimeo'),label:'Animation'}]),
     model('artisan','Artisan\'s Desk','cc616b54e5d6402aaf18d8e93a4bf591','78f27fd078924c609d2cd77d481facbc/5a1cbd5449da4773b6aa97ac3f9a94aa.jpeg','A low-poly prop set built from a randomized assignment prompt - profession: noble jeweler. Framed as a workspace for a jeweler in service of the Medici family, crafting the ornate, poisoned jewelry the family was rumored to use against political rivals. Modeled in Blender, textured in Substance Painter, lit in Unity.',
       ['1Q-VkvNMDoxWBLQdGAaJ8nSVj1odLJYJm','1tKPLcvk_XY2K2OdVEbIR1TlQPmltQRsp']),
     model('shrine','Sukuna\'s Malevolent Shrine','4ff07e3f657f48d69266234b3b9cd504','342b1fd0d1e74ca6990cf3c566ba4d50/4ce604fec2db4a82bbdf59437e749309.jpeg','A fan reinterpretation of Sukuna\'s domain expansion from Jujutsu Kaisen - built to explore mood, silhouette, and scale rather than a 1:1 recreation. Modeled in Blender, textured in Substance Painter, lit in Unity.',
@@ -190,6 +203,21 @@
       '<div class="pf-card pf-skillc"><div><h4>Abilities</h4><div class="pf-chips"><span>Systems design</span><span>Balancing</span><span>Level design</span><span>GDD documentation</span><span>Playtesting</span><span>Retention analysis</span></div></div>'+
       '<div><h4>Equipment</h4><div class="pf-chips"><span>Unity</span><span>C#</span><span>MonoGame</span><span>Blender</span><span>Substance Painter</span><span>Photoshop</span></div></div></div>'+
       '</div>'}},
+    {id:'life',name:'Off the Clock',tag:'Side quests',render:function(){
+      /* Sections of text + photos (Yoav's own text, v1 with light edits).
+         Photos: [file in assets/life/, caption, width/height ratio]. Shown uncropped at their real ratio.
+         lay: 'right' = photos right of text, 'left' = photos left of text, 'wide' = photo row under the text. */
+      var S=[
+        {lay:'wide',text:['When I\'m not slaying monsters (work assignments), in order to be the very best (see what I did there?), I tend to do my favorite things, in no particular order:']},
+        {lay:'right',text:['<b>Going on adventures with my party.</b> Whether it\'s a bar, a joint monster-slaying session, a random meetup, coffee or a gathering of the Adventurers Guild (any gaming convention), I\'m always happy to spend time with my party and make memories together.','Most of my favorite memories are of having a blast with my party. From slaying a gelatinous cube (game jam) in record time to singing jolly rogers (karaoke in the car) on our way to the next adventure, every memory is truly cherished.'],photos:[['assets/life/game-event.jpg','At a game industry event',933/1400],['assets/life/road-trip.jpg','Road trip crew',4/3]]},
+        {lay:'wide',photos:[['assets/life/hanukkah.jpg','Hanukkah with friends',3/4],['assets/life/night-out.jpg','Night out',4/3],['assets/life/blur.jpg','A night to remember, blurry',4/3]]},
+        {lay:'left',text:['<b>As a self-proclaimed paladin,</b> it\'s important to keep not only a strong mind, but a strong body. So I\'ve thrown myself into a wide range of sports: football (an FCB fan since I was 4), tennis (almost 12 years), the gym (as much as I can, even though I\'m not a fan) and my latest love - volleyball, where I played setter at a national level back home (inspired by my boy Oikawa).','Part of the reason I play setter is that, for as long as I can remember, I\'ve loved seeing other people happy and helping them achieve their goals. There\'s nothing quite like giving your teammate their favorite set and seeing them smash the ball for the last point to win the game. Goosebumps, every - single - time.'],photos:[['assets/life/barca.jpg','Barça match night',4/3]]},
+        {lay:'wide',text:['<b>When I\'m not swamped with quests,</b> I immerse myself in the stories of other adventurers by playing RPGs (I\'m a sucker for them). Some of my favorite titles are Baldur\'s Gate 3, Clair Obscur: Expedition 33 and MapleStory. Those, and many other stories, shaped how I see games and resolved me to walk this path: to create games that inspire and connect other people, like those games did for me.']},
+        {lay:'right',text:['<b>Since I was a young padawan,</b> I\'ve truly enjoyed eating (good food), and along the way I discovered my love for cooking. So before swearing the oath to become a paladin, I tried my hand at being a chef at my local pub. I learned that cooking at home and cooking at a pub are very different beasts, but my love for food remains, and I cook for my friends often - BBQ and protein ice cream are my specialties.'],photos:[['assets/life/hotpot.jpg','Hotpot night',16/9]]}];
+      function pics(ps){return '<div class="pf-lrow">'+ps.map(function(x){return '<figure style="flex:'+x[2].toFixed(3)+' 1 0"><img src="'+x[0]+'" alt="'+esc(x[1])+'" loading="lazy" style="aspect-ratio:'+x[2].toFixed(4)+'">'+(x[1]?'<figcaption>'+esc(x[1])+'</figcaption>':'')+'</figure>'}).join('')+'</div>'}
+      return '<div class="pf-life2">'+S.map(function(s,k){
+        var t=s.text?'<div class="pf-ltxt">'+s.text.map(function(p,n){return '<p'+(k===0&&n===0?' class="lead"':'')+'>'+p+'</p>'}).join('')+'</div>':'',ph=s.photos?pics(s.photos):'';
+        return '<section class="pf-lsec pf-l-'+s.lay+'">'+(s.lay==='left'?ph+t:t+ph)+'</section>'}).join('')+'</div>'}},
     {id:'journey',name:'Experience',tag:'Quest log',render:function(){
       return badges(['AppCentral','Mar 2023 - Jul 2024'])+'<h3>Product Manager &amp; Game Designer</h3>'+
       '<p>That philosophy started taking shape at AppCentral:</p>'+
@@ -201,7 +229,7 @@
       '<div class="pf-btns"><a class="pf-btn" href="#games/shipped">See the 8 shipped games &rarr;</a></div>'}},
     {id:'school',name:'Education',tag:'Training',render:function(){
       return '<div class="pf-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">'+
-      '<div class="pf-card"><h3>Howest - Digital Arts &amp; Entertainment</h3><p class="pf-sub">Bachelor\'s degree - Independent Game Production &middot; 2025 - current</p><p>Further development of existing skills and acquisition of additional knowledge in:</p><ul class="pf-ul"><li>Game Design</li><li>Coding (Unity, C#, MonoGame)</li><li>3D Art (Blender, Graphic fundamentals)</li></ul></div>'+
+      '<div class="pf-card"><h3>Howest - Digital Arts &amp; Entertainment</h3><p class="pf-sub">Bachelor\'s degree - Independent Game Production &middot; Kortrijk, Belgium &middot; 2025 - present</p><ul class="pf-ul"><li>Game design, programming in Unity / C# and MonoGame, and 3D art in Blender.</li><li><b>Bumping Mayhem:</b> Game Lead &amp; Lead Designer (team of 3) on a vehicular wave-defense game built around exponential power-ups.</li><li><b>Game jams:</b> Big Red, Little Red (2-player co-op, team of 4, under 72 hours) and Clock Out (top-down stealth puzzle, team of 3, under 48 hours).</li></ul></div>'+
       '<div class="pf-card"><h3>The Open University</h3><p class="pf-sub">AAS - Associate of Applied Science &middot; 2021 - 2022</p><ul class="pf-ul"><li>Developed a multi-level casual mobile game with unique mechanics, showcasing creativity and adaptability under pressure.</li><li>Researched gaming market trends, players\' incentives, and gameplay loops to optimize game design.</li><li>Led a team in developing a final project game, managing gameplay mechanics, UX/UI, technical implementation, designing game economy and itemization systems, and balancing loot drops and player rewards.</li><li>Hands-on experience with Unity, Adobe Photoshop, and game balancing tools.</li></ul></div></div>'}}
   ];
 
@@ -224,15 +252,13 @@
   window.PF_DATA={
     cv:CV,
     sections:{
-      games:{title:'Games',blurb:'Shipped mobile titles, student games and jam entries',items:games,
-        tabs:[{id:'jams',name:'Game Jams',ids:['bigred','clockout']},{id:'student',name:'Student Games',ids:['bumping','warped','worldly']},{id:'shipped',name:'Shipped Games',ids:['shipped']}],
-        more:[{t:'Shipped Games page',u:'shipped-games.html'},{t:'Student Games page',u:'student-games.html'},{t:'Game Jams page',u:'game-jams.html'}]},
-      docs:{title:'Documentation',blurb:'Fan GDDs and systems design logs',items:docs.slice(-1).concat(docs.slice(0,-1)),
-        tabs:[{id:'logs',name:'Systems Logs',ids:['log']},{id:'fan',name:'Fan GDDs',cards:true,intro:fanNote,ids:['hollow','hades','bg3','ghost','ori','days']}],
-        more:[{t:'Fan GDD page',u:'fan-gdd-series.html'},{t:'Systems Documentation page',u:'system-documents.html'}]},
-      art:{title:'3D Art',blurb:'Blender, Substance Painter and Unity',items:art,more:[{t:'3D Art page',u:'3d-art.html'}]},
-      about:{title:'About Me',blurb:'Character sheet, experience and education',items:about,more:[{t:'Classic site',u:'https://yoavstadler.weebly.com'}]},
-      contact:{title:'Contact',blurb:'Email, phone, CV and a message form',items:contact,more:[{t:'Contact page',u:'contact.html'}]}
+      games:{title:'Games',blurb:'Shipped mobile titles, student games and jam entries',items:games,jump:true,   /* jump: the games one after another, with their names at the top to jump to each one. carousel:true instead = one game at a time with arrows */
+        tabs:[{id:'jams',name:'Game Jams',ids:['bigred','clockout']},{id:'student',name:'Student Games',ids:['bumping','warped','worldly']},{id:'shipped',name:'Shipped Games',ids:['shipped']}]},
+      docs:{title:'Documentation',jump:true,blurb:'Fan GDDs and systems design logs',items:docs.slice(-1).concat(docs.slice(0,-1)),
+        tabs:[{id:'logs',name:'Systems Logs',ids:['log']},{id:'fan',name:'Fan GDDs',cards:true,intro:fanNote,ids:['hollow','hades','bg3','ghost','ori','days']}]},
+      art:{title:'3D Art',blurb:'Blender, Substance Painter and Unity',items:art,jump:true},
+      about:{title:'About Me',blurb:'Character sheet, off the clock, experience and education',items:about,jump:true},
+      contact:{title:'Contact',blurb:'Email, phone, CV and a message form',items:contact}
     }
   };
 })();

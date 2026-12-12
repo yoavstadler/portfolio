@@ -6,7 +6,7 @@
    the raw content (role, team, contributions, pictures...), so this site can lay it out in its own way. */
 const fs=require('fs'),path=require('path');
 const OUT=path.join(__dirname,'..');
-const V='7';
+const V='8';
 let src=fs.readFileSync(path.join(__dirname,'data.js'),'utf8');
 const HOOK=`
   project=function(o){return o};
@@ -72,7 +72,7 @@ function page(file,title,desc,body){
 /* ---------- building blocks ---------- */
 function video(v,title){
   if(!v)return '<div class="vid ph"><span>Trailer coming soon</span></div>';
-  if(v.mp4)return '<div class="vid own"><video controls playsinline preload="none"'+(v.poster?' poster="'+v.poster+'"':'')+' title="'+esc(v.title)+'"><source src="'+v.mp4+'" type="video/mp4"></video><button type="button" class="play" aria-label="Play '+esc(v.title)+'"><span><i></i>Play trailer</span></button></div>';
+  if(v.mp4)return '<div class="vid own"><video controls playsinline preload="none"'+(v.poster?' poster="'+v.poster+'"':'')+' title="'+esc(v.title)+'"><source src="'+v.mp4+'" type="video/mp4"></video><button type="button" class="play" aria-label="Play '+esc(v.title)+'"><span><i></i>'+(v.btn||'Play trailer')+'</span></button></div>';
   if(v.yt)return '<div class="vid"><button type="button" class="lazy" data-src="https://www.youtube-nocookie.com/embed/'+v.yt+'?rel=0&autoplay=1" data-title="'+esc(v.title)+'" style="background-image:url('+YTI(v.yt)+'),url(https://img.youtube.com/vi/'+v.yt+'/hqdefault.jpg)" aria-label="Play '+esc(v.title)+'"><span><i></i>Play trailer</span></button></div>'+
     '<p class="vfall">Video not loading? <a href="https://www.youtube.com/watch?v='+v.yt+'" '+ext+'>Watch it on YouTube</a></p>';
   return ''}
@@ -104,6 +104,8 @@ page('index.html','Yoav Stadler - Game &amp; Systems Designer','Portfolio of Yoa
   '<div class="btns"><a class="btn" href="#work">See my work</a><a class="btn ghost" href="'+CV+'" '+ext+'>View CV (PDF)</a></div></div>'+
   '<div class="heropic"><img src="assets/media/portrait.jpg" alt="Yoav Stadler" width="900" height="1200"></div></div>'+
   '<div class="wrap"><ul class="facts"><li><b>8</b><span>shipped mobile titles</span></li><li><b>5</b><span>student and jam games</span></li><li><b>7</b><span>design documents</span></li><li><b>2</b><span>games as Game Lead</span></li></ul></div></section>'+
+  '<section class="sec reel" id="reel"><div class="wrap"><div class="sechead"><h2>Highlight reel</h2><p>One minute across my games, design documents and 3D art.</p></div>'+
+  '<div class="reelbox">'+video({mp4:'assets/media/highlight-reel.mp4',poster:'assets/media/highlight-reel-poster.jpg',title:'Yoav Stadler - highlight reel',btn:'Play reel'})+'</div></div></section>'+
   '<section class="sec" id="work"><div class="wrap"><div class="sechead"><h2>Selected work</h2><p>Roles first, then the game. Each project page has the full breakdown: team, contributions and design decisions.</p></div>'+rows.map(row).join('')+'</div></section>'+
   '<section class="sec alt"><div class="wrap"><div class="sechead split"><div><h2>Design documents</h2><p>How I think on paper: iteration logs with the real numbers, and breakdowns of games I admire.</p></div><a class="more" href="design-docs.html">All documents <span aria-hidden="true">&rarr;</span></a></div>'+
   '<div class="doccards"><a class="doccard" href="design-docs.html#log"><img src="assets/media/brlr-wave-chart.jpg" alt="" loading="lazy"><div>'+label('Systems design log')+'<h3>Wave Spawning Difficulty</h3><p>Fixing a broken difficulty curve during a game jam, with the tuning values behind every change.</p></div></a>'+

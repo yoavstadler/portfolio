@@ -1,5 +1,7 @@
 /* Classic portfolio: menu, one-click trailers, click-to-load players, picture lightbox, document viewer, message form */
 (function(){
+  /* can this browser draw 3D (WebGL with the graphics card)? Sketchfab shows an error when it can't */
+  function glOK(){try{var c=document.createElement('canvas'),o={failIfMajorPerformanceCaveat:true};return !!(window.WebGLRenderingContext&&(c.getContext('webgl2',o)||c.getContext('webgl',o)))}catch(e){return false}}
   var top=document.querySelector('.top'),burger=document.querySelector('.burger');
   if(burger)burger.addEventListener('click',function(){var o=top.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
   document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){top.classList.remove('open')})});
@@ -16,6 +18,9 @@
     if(p){var w=p.closest('.vid'),v=w.querySelector('video');w.classList.add('on');v.play();return}
     /* YouTube, Vimeo and Sketchfab load only when asked for, then start straight away */
     var b=e.target.closest('button.lazy');
+    if(b&&/sketchfab/.test(b.getAttribute('data-src'))&&!glOK()){   /* this browser can't run the 3D viewer (WebGL off or blocked): say so and link to Sketchfab instead of showing its error */
+      var uid=(b.getAttribute('data-src').match(/models\/(\w+)/)||[])[1],nb=document.createElement('div');nb.className='lazy nogl';nb.style.backgroundImage=b.style.backgroundImage;
+      nb.innerHTML='<span>3D viewing is turned off in this browser.<a href="https://sketchfab.com/3d-models/'+uid+'" target="_blank" rel="noopener">Open the model on Sketchfab &rarr;</a></span>';b.replaceWith(nb);return}
     if(b){var f=document.createElement('iframe');f.src=b.getAttribute('data-src');f.title=b.getAttribute('data-title')||'';
       f.setAttribute('allow',(b.getAttribute('data-allow')||'accelerometer; encrypted-media; gyroscope; picture-in-picture')+'; autoplay; fullscreen');f.setAttribute('allowfullscreen','');
       b.closest('.vid').classList.add('on');b.replaceWith(f);return}

@@ -197,6 +197,10 @@ figcaption{font:400 13px var(--mono);color:var(--mut);margin-top:8px}
 video.loop{width:100%;object-fit:cover;border-radius:var(--r);background:#000;display:block;aspect-ratio:16/9}
 .mrest .vid{aspect-ratio:16/9}
 .vid.sk .lazy{background-size:cover}
+.nogl{cursor:default}
+.nogl span{flex-direction:column;gap:6px;text-align:center;border-radius:12px;padding:14px 20px;max-width:90%;line-height:1.4}
+.nogl:hover span{background:rgba(10,10,10,.78);color:#fff}
+.nogl a{color:var(--acc2)}
 
 /* design docs */
 .logbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start;padding-bottom:72px}

@@ -71,29 +71,31 @@
       badges:['Game jam - Mini Jame Gam #59','Trailer','Play in browser'],
       meta:[['Type','Game jam'],['Jam','Mini Jame Gam #59'],['Role','Systems Designer, Programmer & 3D Artist'],['Team',[['Pauline Leites'],['Johnathan Streit'],['Thor Deceuninck']]],['Engine','Unity'],['Duration','2 days']],
       shots:media([['1OUhREg6VNhH-YxSNvaEImn_hG0-3emX6','Enemy waves ramping up'],['1G99_ngCOning-J6H5561b0wFGgvAKZ2x',"Player's upgrade pool"],['assets/media/brlr-wave-chart.jpg','Wave difficulty curve','https://drive.google.com/file/d/17ti0blt8rceYqNd_v5MBtP4S3-yf9eCy/view','Read the doc &rarr;']],'Big Red, Little Red','feature'),video:mp4('assets/media/bigred-trailer.mp4','Big Red, Little Red trailer','assets/media/bigred-poster.jpg'),
-      text:['A 2-player local co-op action game. Little Red shoots and throws grenades, Big Red dashes and pushes enemies (and Little Red) around, and together they hold off escalating enemy waves.'],
-      did:['Designed the core systems','Balanced each player\'s upgrade pool','Designed, balanced and programmed the enemies and the wave-difficulty curve','Programmed Little Red end to end'],
+      text:['Big Red, Little Red is a 2-player co-op action game where you play as 2 tomato brothers facing waves of incoming enemy vegetables. Big Red is the protective big brother, being invulnerable to enemy attacks and keeping his little brother safe. Little Red is an offensive machine, attacking everyone dangerous who tries to harm the brothers.'],
+      callout:['I wanted every wave to feel challenging but fair. After our initial design, we noticed that the enemy wave spawn system we created was unbalanced and felt extremely unfair; early waves felt impossible to clear because the players were too weak and late stage waves felt too easy because the players were too powerful.','As such, I went ahead and created a wave spawning difficulty graph that allowed me to get a better understanding of the level of difficulty the player is experiencing based on the amount and variety of enemies he is facing. Using that, I balanced the system and achieved a better onboarding and a better difficulty curve overall, although the late waves were still too easy when the jam ended.'],
+      did:['Designed the core systems - innate behaviors, power-ups &amp; enemies','Balanced each player\'s upgrade pool','Designed, balanced and programmed the enemies and the wave-difficulty curve','Programmed Little Red start to finish'],
       btns:[{t:'Play on itch.io &rarr;',u:'https://yoavstad.itch.io/big-red-little-red'},{t:'Read the Systems Design Log &rarr;',u:'#docs/log',g:1,go:1}]})}},
     {id:'clockout',name:'Clock Out',tag:'Jam',render:function(){return project({
       badges:['Game jam - The Game Design','Trailer','Play in browser'],
       meta:[['Type','University game jam'],['Jam','The Game Design'],['Role','Game & Systems Designer'],['Team',[['Tijmen De Clercq'],['Dylan Bouckaert']]],['Engine','Unity'],['Duration','1.5 days']],
-      shots:media([['1G4t1JqdsiA7ZnaL_0bhseZE0zYtRmSjH','Desk-calling'],['1hZnFNcZu5MiAHKRJ-cT03ds6ybDZtwQV','The Manager & phone-hand'],['assets/media/clockout-steal.gif','Stealing the door code'],['19L14RBBqT0zNP-FgrY_BuAr7APd0uto6','Level layout']],'Clock Out'),video:mp4('assets/media/clockout-trailer.mp4','Clock Out trailer','assets/media/clockout-poster.jpg'),
-      text:['A top-down stealth puzzle game. You\'re sneaking out of the office early using the one tool on your desk nobody suspects: an old rotary phone.','Dial a desk, make it ring, and watch coworkers walk over to answer it, clearing your path. Made with tijmenDC and bronzenkid.'],
-      did:['Designed the desk-calling mechanic','Designed and balanced the Manager, who calls every 30 seconds to micromanage and comes for you if you don\'t answer','Designed the phone-hand, used to answer the Manager and hang up a wrong dial','Designed and balanced the level layout'],
+      shots:media([['1G4t1JqdsiA7ZnaL_0bhseZE0zYtRmSjH','Desk-calling'],['1hZnFNcZu5MiAHKRJ-cT03ds6ybDZtwQV','The Manager & receiver'],['assets/media/clockout-steal.gif','Stealing the door code'],['19L14RBBqT0zNP-FgrY_BuAr7APd0uto6','Level layout']],'Clock Out'),video:mp4('assets/media/clockout-trailer.mp4','Clock Out trailer','assets/media/clockout-poster.jpg'),
+      text:['Clock Out is a top-down stealth puzzle game where you are trying to sneak out of work early, avoiding your co-workers, manager &amp; even the office pet.','Your tool of choice: a rotary phone you can use to call any of the desks in the office, drawing any bystanders to them and clearing your path to escape early.','Made with tijmenDC and bronzenkid.'],
+      callout:['I wanted the player to feel stressed whenever the manager checked in on him. In the first version, the player had to call the manager to stop him from coming over. Once he memorized the manager\'s number for that round, he could keep extending the check-in timer, and it didn\'t feel like he was being punished for not checking in.','So I changed the system. Now the manager calls the player, who has to pick up the receiver and then dial a random desk number. He has to react on the spot, which can throw him off and trip him up. As a tradeoff, he is calling an actual desk, so he can lure a co-worker there and clear some of his path.'],
+      did:['Designed the desk-calling mechanic','Designed and balanced the Manager, who calls every 50 seconds to micromanage and comes for you if you don\'t answer','Designed the receiver, used to answer the Manager and hang up a wrong dial','Designed and balanced the level layout'],
       btns:[{t:'Play on itch.io &rarr;',u:'https://tijmendc.itch.io/clock-out'}]})}},
     {id:'bumping',name:'Bumping Mayhem',tag:'University',render:function(){return project({
       badges:['Student game - Howest DAE','Trailer','Play in browser'],
       meta:[['Type','School project'],['School','Howest DAE'],['Role','Game Lead & Lead Designer'],['Team',[['Tijmen De Clercq','Game Developer'],['Arne Meirlaen','UI/UX Designer']]],['Engine','Unity'],['Duration','2 months']],
       shots:media([['1kT9R-Nh_tJxOmiz1BHADCPT8s8LVQMSK','Power-up picks'],['1iL-bk2c6fMMnhC12fEN8hYpuj0qQKWLh','Wave start'],['assets/media/bumping-ramming.gif','Ramming enemies'],['1CcYqxa3JwhsoZTBzn2tJPdlfz091zp_m','Bubble shield']],'Bumping Mayhem'),video:mp4('assets/media/bumping-trailer.mp4','Bumping Mayhem trailer','assets/posters/bumping-mayhem.jpg'),
-      text:['A vehicular wave-defense game where the player rams, tricks, and power-ups their way through escalating enemy hordes to protect and repair a central objective.','Power-ups are tuned to scale exponentially, meaning specialization beats generalism: a deliberate risk/reward design.'],
-      callout:['Playtesting revealed a core feel problem: enemies clustering on the objective meant the player kept accidentally hitting it when trying to ram enemies, killing momentum and punishing aggression.','My solution was a one-way bubble shield. Enemies push against it from outside, but the player drives through freely. This separated the collision domains cleanly and made aggressive play feel satisfying rather than frustrating.'],
+      text:['Bumping Mayhem is a vehicle wave-defense game where the player performs tricks, grabs power-ups and then rams enemy alien hordes in order to protect the central objective he has to repair.','The more power-ups you grab and the more complicated tricks you perform, the better your chance of survival against the horde of enemies is.'],
+      callout:['I wanted ramming enemies at full speed to feel satisfying. In playtests, enemies crowded around the objective, so players who went in to ram them kept hitting the objective instead. Playing aggressively cost them their speed.','I added a one-way bubble shield. Enemies are stopped at its edge, but the player drives straight through, so you can ram at full speed right next to the objective.'],
       did:['Designed the exponential power-up system','Tuned enemy waves on a sine-wave difficulty curve, alternating pressure with breathing room','Designed the one-way bubble shield around the objective'],
       btns:[{t:'Play on itch.io &rarr;',u:'https://morose-interactive.itch.io/bumping-mayham'}]})}},
     {id:'warped',name:'Warped',tag:'University',render:function(){return project({
       badges:['Student game - The Open University','Trailer'],
-      meta:[['Type','School project'],['School','The Open University'],['Role','Game Lead & Lead Designer'],['Team',[['Maya Antonovsky','Lead Game Designer, Narrative Designer'],['Yevgeny Shmulevich','Lead Game Developer'],['Eilon Perets','Game Developer, UI Designer'],['Chen Tsadok','3D Artist, Effects Specialist'],['Shahar Shtern','Lead 3D Artist, 3D Animator'],['Delphi Kasper','Sound Designer']]],['Engine','Unity'],['Duration','3 months']],
+      meta:[['Type','School project'],['School','The Open University'],['Role','Game Lead & Lead Designer'],['Team',[['Maya Antonovsky','Game Designer, Narrative Designer'],['Yevgeny Shmulevich','Lead Game Developer'],['Eilon Perets','Game Developer, UI Designer'],['Chen Tsadok','3D Artist, Effects Specialist'],['Shahar Shtern','Lead 3D Artist, 3D Animator'],['Delphi Kasper','Sound Designer']]],['Engine','Unity'],['Duration','3 months']],
       shots:media([['1tHepYQ7QcCEzSu2EejyPYVNDJSto7iI0','Telekinesis'],['1cEQusbgiS5Lg6R9lB0ndDh1QL9ONgxGE','Gravity inversion'],['1U9EeL3zZRp1uopG0GofepLc-SvUgTCwP','Black hole'],['1G7Ajlwi3kFb2WezXwxX7S3E55BfUylum','Level layout: the space station']],'Warped'),video:yt('nLN4PbjdHUc','Warped trailer'),
-      text:['A first-person sci-fi puzzle-action game built around physics-based powers: telekinesis, black hole projection, and gravity inversion.'],
+      text:['Warped is a first-person sci-fi puzzle-action game where you play as an astronaut who mistakenly went through a black hole, got ejected onto an alien planet and gained the powers of gravity manipulation - allowing him to change the direction of gravity, telekinesis and even to create black holes himself.','The player will have to use these powers in order to solve the mysteries of the alien planet and, hopefully, get back home safely.'],
       callout:['I designed gravity inversion as a puzzle tool rather than a combat ability.','Each level teaches the player a new spatial logic, so the level layouts were built around what the player can flip and move, not what they can shoot.'],
       did:['Owned the design of all core systems, mechanics and level layouts','Programmed the player\'s three powers: telekinesis, black hole and gravity inversion'],
       btns:[]})}},
@@ -101,37 +103,37 @@
       badges:['Student game - The Open University','Trailer'],
       meta:[['Type','School project'],['School','The Open University'],['Role','Game Designer & Level Designer'],['Team',[['Dar Ger','Project Manager'],['Roni Maor','Game Designer & 3D Artist'],['Re\'em Mordechai','Lead 3D Artist & Animator'],['Yevgeny Shmulevich','Lead Game Developer']]],['Engine','Unity'],['Duration','3 months']],
       shots:media([['1QMJcCCjz9SZI57KtyAr8phkGfMpNgdM3','Levels across every world'],['1cIDk5IVo9ijNlP-lM60yEntrsGLFA4Kl','Maze level'],['assets/media/worldly-flyer.gif','Flyer mode'],['104POWJXZF0WBUqzLfCufXku3Ay_jyuf2','Characters x modes']],'Worldly Adventures','tall'),video:yt('E2PpPdDbcW8','Worldly Adventures trailer'),
-      text:['A mobile arcade game with themed worlds that mixes vertical platforming and endless running across 10 to 12 levels.'],
+      text:['Worldly Adventures is a new take on arcade games. The game is filled with themed worlds, each with different mini games that can be tackled differently based on the character you play and the power it holds for the specific mini game.'],
       callout:['Every character has a unique ability in every game mode, laid out as a 2D character x mode matrix.','Each combination plays differently, while each new character or mode only adds one row or column of abilities to design.'],
       did:['Built every level in the game','Balanced how each power-up plays across the levels and modes','Wrote the game\'s narrative design'],
       btns:[]})}},
     {id:'shipped',name:'8 Shipped Games',tag:'AppCentral',render:function(){
       return badges(['AppCentral - March 2023 - July 2024','App Store'])+
-      '<p class="lead">Eight hyper-casual mobile titles shipped to the App Store during my time as Product Manager &amp; Game Designer at AppCentral. In a small startup team, PM meant owning level design, balancing, and feature decisions alongside roadmap and metrics.</p>'+
+      '<p class="lead">At AppCentral I shipped 8 titles as Product Manager &amp; Game Designer, designing and balancing their core systems and mechanics to grow playtime, retention and progression. I owned the GDDs for every title, ran playtests and balance passes, and used player data to refine the games. In a small start-up team, that also meant level design, feature decisions and the roadmap.</p>'+
       '<div class="pf-grid">'+shipped.map(function(g){
         return '<div class="pf-card game"><div class="pf-tile" data-letter="'+g[1]+'"><img src="https://unavatar.io/apple-store/'+g[2]+'" alt="'+esc(g[0])+' icon" loading="lazy"></div><div><h5>'+esc(g[0])+'</h5><p>'+esc(g[5])+'</p><a class="pf-store" href="https://apps.apple.com/'+g[3]+'/app/'+g[4]+'/id'+g[2]+'" target="_blank" rel="noopener">App Store &rarr;</a></div></div>'}).join('')+'</div>'}}
   ];
 
   /* ---------- design documents ---------- */
-  function gdd(id,name,pid,lead,text){
+  function gdd(id,name,pid,lead){
     return {id:id,name:name,tag:lead?'Lead':'GDD',render:function(){
       return '<article class="pf-gdd"><div class="cover">'+(name.charAt(0))+'<img src="'+IMG(pid,700)+'" alt="'+esc(name)+' Fan GDD cover" loading="lazy">'+(lead?'<span class="pf-lead">Lead GDD</span>':'')+'</div>'+
-      '<div class="pf-gdd-txt"><h3>'+esc(name)+'</h3><p>'+text+'</p>'+
+      '<div class="pf-gdd-txt"><h3>'+esc(name)+'</h3>'+
       '<div class="pf-btns"><button class="pf-btn" data-embed="'+PREV(pid)+'">Read it here</button><a class="pf-btn ghost" href="'+PREV(pid)+'" target="_blank" rel="noopener">Open in new tab</a><a class="pf-quiet" href="'+DL(pid)+'">Download PDF</a></div></div></article><div data-slot></div>'}}
   }
-  var fanNote='<aside class="pf-note"><strong>Why &ldquo;fan&rdquo; GDDs?</strong> These are design breakdowns I wrote for games I didn\'t build - reverse-engineering their systems, pacing, and mechanics to practice the same documentation and systems-thinking I\'d apply on an original project.</aside>';
+  var fanNote='<aside class="pf-note"><p><strong>Why &ldquo;fan&rdquo; GDDs?</strong> In my search to find ways to improve my game design skills, I thought I would try and understand what some of the most successful (and personal favorite) games on the market did in order to make their game "fun".</p><p>As such, I played (and re-played) some of the games that had been on my wishlist for a while, with the goal of understanding their mechanics, systems, level design etc., all while practicing my writing skills by putting my findings into a "Fan GDD".</p></aside>';
   var docs=[
-    gdd('hollow','Hollow Knight','1Jzdpa451eeeXNj9yLJJbzz2695zXMsPu',1,'A full teardown of Hollow Knight\'s ability progression, map design, and difficulty pacing - my most in-depth fan GDD, written as the flagship piece of this series.'),
-    gdd('hades','Hades','1QEM6i9MJinDy4t_NXPgBnSwASEnRjw1m',0,'A breakdown of Hades\' roguelike loop, boon/weapon systems, and floor structure - with a critique of how the game handles player motivation and build variety once the main story wraps.'),
-    gdd('bg3','Baldur\'s Gate 3','1mcRdM21FC7fCzPmsKI8qOn1NJiQn2k3I',0,'A design breakdown of BG3\'s reactivity systems and companion approval mechanics - how choice actually threads through dialogue, combat, and world state.'),
-    gdd('ghost','Ghost of Tsushima','1TDUVp_bGZNORnopUGrpM63jzl7VNxIdf',0,'An analysis of Jin Sakai\'s dual combat identity - samurai stances vs. Ghost techniques - and how progression, exploration, and boss design reinforce that core theme.'),
-    gdd('ori','Ori and the Blind Forest','1LLErxldXnlgehhlK-cm-bwJY7BZpXmKp',0,'An analysis of Ori\'s traversal ability gating and how movement upgrades double as narrative beats and Metroidvania backtracking hooks.'),
-    gdd('days','Days Gone','11GNXQctTGn6p1hL-D6_8vaD6fG78RJOY',0,'A look at Days Gone\'s survival loop - camps, trust, bike upgrades, and horde encounters - and where its pacing and mission variety hold the experience back.'),
+    gdd('hollow','Hollow Knight','1Jzdpa451eeeXNj9yLJJbzz2695zXMsPu',1),
+    gdd('hades','Hades','1QEM6i9MJinDy4t_NXPgBnSwASEnRjw1m',0),
+    gdd('bg3','Baldur\'s Gate 3','1mcRdM21FC7fCzPmsKI8qOn1NJiQn2k3I',0),
+    gdd('ghost','Ghost of Tsushima','1TDUVp_bGZNORnopUGrpM63jzl7VNxIdf',0),
+    gdd('ori','Ori and the Blind Forest','1LLErxldXnlgehhlK-cm-bwJY7BZpXmKp',0),
+    gdd('days','Days Gone','11GNXQctTGn6p1hL-D6_8vaD6fG78RJOY',0),
     {id:'log',name:'Wave Spawning Difficulty',tag:'Systems log',render:function(){
       var pid='17ti0blt8rceYqNd_v5MBtP4S3-yf9eCy';
       return badges(['Game jam log - Big Red, Little Red'])+
       '<div class="pf-logsplit"><div class="pf-logpic"><img src="'+'assets/media/brlr-wave-chart.jpg" alt="Wave difficulty chart - enemy load and enemy mix across 20 waves" loading="lazy"></div><div>'+
-      '<p>An iteration log tracking a broken difficulty curve during the jam - early waves that punished new players and late waves that had gone slack, plus the real numbers behind fixing both.</p>'+
+      '<p>A system iteration log aimed to track the broken difficulty curve during the jam. It showed that the early waves were too difficult and punished the players too much while the later waves were too easy because of the massively exponential power growth of the player.</p><p>The log also includes an extensive breakdown of my thought process and the numbers behind the design and balancing of the wave system, which led to the improvement of the system.</p>'+
       '<ul class="pf-ul"><li>Moving from a linear difficulty ramp to a sine-based curve to give players breathing room after spikes</li><li>Retuning enemy-type introductions so new enemies teach their behavior before punishing mistakes</li><li>The actual tuning values: Big Red\'s dash duration, Little Red\'s grenade cooldown, and per-wave enemy counts</li><li>What playtesting revealed - including a compounding-upgrade problem that wasn\'t fully solved by the jam\'s end</li></ul>'+
       '<div class="pf-btns"><button class="pf-btn" data-embed="'+PREV(pid)+'">Read the full log here</button><a class="pf-btn ghost" href="'+PREV(pid)+'" target="_blank" rel="noopener">Open in new tab</a><a class="pf-quiet" href="'+DL(pid)+'">Download PDF</a><a class="pf-quiet" href="#games/bigred">See the game &rarr;</a></div></div></div><div data-slot></div>'}}
   ];
@@ -163,27 +165,27 @@
     var many=show.length>1;
     return '<div class="pf-show'+(many?'':' one')+'" data-auto="'+(many?1:0)+'" data-cur="0"><div class="pf-sstage">'+st+(many?'<button type="button" class="pf-sa prev" aria-label="Previous">&lsaquo;</button><button type="button" class="pf-sa next" aria-label="Next">&rsaquo;</button>':'')+'</div>'+
       (many?'<div class="pf-thumbs">'+th+'</div>':'')+fb+'</div>'}
-  function model(id,name,uid,thumb,text,show){
+  function model(id,name,uid,thumb,text,show,tools){   /* tools = the badges, when they differ from Blender + Substance Painter + Unity */
     return {id:id,name:name,tag:'3D',render:function(){
       var viewer='<div class="pf-3d"><iframe title="'+esc(name)+' - 3D model" data-thumb="'+SKFB+uid+'/thumbnails/'+thumb+'" src="https://sketchfab.com/models/'+uid+'/embed" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe></div>';
-      var t=[[].concat(text).join(' ')];   /* one paragraph: the sentences are not split over columns */
-      return badges(['Blender','Substance Painter'].concat(show?['Unity']:[]))+
+      var t=[].concat(text);   /* one column, one paragraph per entry */
+      return badges(tools||['Blender','Substance Painter'].concat(show?['Unity']:[]))+
       '<div class="pf-model"><div class="pf-mv">'+(show?showcase(name,show)+'<div class="pf-lab">Explore the model in 3D</div>':'')+viewer+'</div>'+
-      '<div class="pf-mt'+(t.length>1?' cols':'')+'">'+paras(t)+'</div></div>'}}
+      '<div class="pf-mt">'+paras(t)+'</div></div>'}}
   }
   var art=[
-    model('robuddy','Gambling Robuddy','4a99ecf45ff34b4883b108509dc871d4','cb9b632429364e7887e51bc4db8c1895/c5891164fa6c49aa81e861f4b787f461.jpeg',['A rigged and animated casino dealer robot, made for a "Robuddy" assignment: a friendly helper robot for an alternate sitcom-era world, with a clear use and nothing scary about it.','It has five animations and is my first project textured with a full PBR workflow. Modeled in Blender, textured in Substance Painter, shown in Unity.'],
+    model('robuddy','Gambling Robuddy','4a99ecf45ff34b4883b108509dc871d4','cb9b632429364e7887e51bc4db8c1895/c5891164fa6c49aa81e861f4b787f461.jpeg',['My "Robuddy" (a friendly helper robot for an alternate sitcom-era world) is a slick but easily scared blackjack/poker dealer used by a futuristic mob boss. The robot is capable of seating up to 6 players at once and comes with distinctive animations, giving it its personality.','The entire project was made using the PBR workflow: Modeled, Rigged &amp; Animated in Blender, Baked &amp; Textured in Substance Painter and made into a game-ready asset in Unity, where it was rendered.'],
       [{loop:'assets/media/robuddy-loop.mp4',poster:'assets/media/robuddy-poster.jpg',label:'Animation loop'},'1W6D_m1CuFaYiDw4JISky-94yABsrvkZ5','158sIyJhMNqjoLj0TWYOGRoP2agA2frCq','1yoa-13cs9s20rq3tuA4GyCmqTWIQHdpO','15eZbU_WCg--bVFYTwM7NPtGH8a4v5leS',
        {html:mp4('assets/media/robuddy-animation.mp4','Gambling Robuddy - animation','assets/media/robuddy-poster.jpg'),thumb:'assets/media/robuddy-poster.jpg',label:'Animation'}]),
-    model('risen','The Risen','32d7c5aa69764cd2ae5448291b02e1d6','b0714e96268d4578856df80d47b1359e/43246f58402c407ea7646d2794c14285.jpeg',['An RTS building of an artificial sun for the Solthari, a light-worshipping faction whose magic fades as clouds cut off their mountain peak - an engineered replacement light source built to sustain their civilization.','Built to the assignment\'s faction brief (Art Nouveau and Greek-inspired, gold and crystal) with building and upgrade animations across three growth stages. Modeled and animated in Blender, textured in Substance Painter, rendered in Unity.'],
+    model('risen','The Risen','32d7c5aa69764cd2ae5448291b02e1d6','b0714e96268d4578856df80d47b1359e/43246f58402c407ea7646d2794c14285.jpeg',['The assignment required us to make an RTS building for one of 3 factions. I chose the Solthari, who, in their search to find an alternate power source for their civilization, made an artificial sun.','The style of the building was inspired by Greek constructs. Modeled, Rigged &amp; Animated in Blender, Textured in Substance Painter and Rendered in Unity.'],
       [{loop:'assets/media/risen-loop.mp4',poster:'assets/media/risen-poster.jpg',label:'Animation loop'},
        {html:'<div class="pf-video"><iframe data-thumb="'+SKFB+'32d7c5aa69764cd2ae5448291b02e1d6/thumbnails/b0714e96268d4578856df80d47b1359e/43246f58402c407ea7646d2794c14285.jpeg" src="https://player.vimeo.com/video/1229128149?title=0&byline=0&portrait=0&playsinline=1" title="The Risen - animation preview" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>'+vfall('https://vimeo.com/1229128149','Vimeo'),label:'Animation'}]),
-    model('artisan','Artisan\'s Desk','cc616b54e5d6402aaf18d8e93a4bf591','78f27fd078924c609d2cd77d481facbc/5a1cbd5449da4773b6aa97ac3f9a94aa.jpeg','A low-poly prop set built from a randomized assignment prompt - profession: noble jeweler. Framed as a workspace for a jeweler in service of the Medici family, crafting the ornate, poisoned jewelry the family was rumored to use against political rivals. Modeled in Blender, textured in Substance Painter, lit in Unity.',
+    model('artisan','Artisan\'s Desk','cc616b54e5d6402aaf18d8e93a4bf591','78f27fd078924c609d2cd77d481facbc/5a1cbd5449da4773b6aa97ac3f9a94aa.jpeg',['The Artisan\'s Desk is my take on the jeweler\'s crafting table of the Medici family, used for crafting the ornate, poisoned jewelry the family was rumored to use against political rivals.','This model was created as part of our assignment to make a table of a random theme and profession. Modeled in Blender, Textured in Substance Painter and Rendered in Unity.'],
       ['1Q-VkvNMDoxWBLQdGAaJ8nSVj1odLJYJm','1tKPLcvk_XY2K2OdVEbIR1TlQPmltQRsp']),
-    model('shrine','Sukuna\'s Malevolent Shrine','4ff07e3f657f48d69266234b3b9cd504','342b1fd0d1e74ca6990cf3c566ba4d50/4ce604fec2db4a82bbdf59437e749309.jpeg','A fan reinterpretation of Sukuna\'s domain expansion from Jujutsu Kaisen - built to explore mood, silhouette, and scale rather than a 1:1 recreation. Modeled in Blender, textured in Substance Painter, lit in Unity.',
-      ['1WUFcuEWmKKhiUel3tgZEG8501yGdhJ3u','1QSHtsEDuGqqnaCkMSVVsohovbE2Lgf9W','1hemNvsTRR1uixdDECogSHFOtr1FaqHez']),
-    model('diorama','Forest Loner Diorama','05b1d069e8114ab1af736deaf7051116','7b790cde5cb74b60a2f58d4acd1b8a66/fc7f2ca5b22749bcabd476295e22f093.jpeg','A full narrative environment diorama - an isolated hunting cabin in an autumn forest, populated with wildlife, vehicles, and scattered storytelling props. Modeled in Blender, textured in Substance Painter.',
-      ['1t0MO1Wl8jW-iod_5QBpA83oxxRLMd9er','1xqPeclO74fA7M72Vf5smMVxwQpGpaSl7','1Sm8eJdQWUa-U2X84s9fBHM2gM54M5KDQ'])
+    model('shrine','Sukuna\'s Malevolent Shrine','4ff07e3f657f48d69266234b3b9cd504','342b1fd0d1e74ca6990cf3c566ba4d50/4ce604fec2db4a82bbdf59437e749309.jpeg',['My fan reinterpretation of Sukuna\'s domain expansion from Jujutsu Kaisen, focusing on the mood, silhouette, and scale rather than a 1:1 recreation. Modeled &amp; Textured in Blender, Rendered in Unity.'],
+      ['1WUFcuEWmKKhiUel3tgZEG8501yGdhJ3u','1QSHtsEDuGqqnaCkMSVVsohovbE2Lgf9W','1hemNvsTRR1uixdDECogSHFOtr1FaqHez'],['Blender','Unity']),
+    model('diorama','Forest Loner Diorama','05b1d069e8114ab1af736deaf7051116','7b790cde5cb74b60a2f58d4acd1b8a66/fc7f2ca5b22749bcabd476295e22f093.jpeg',['The Forest Loner Diorama is an "alien cut cube" of someplace we imagine on Earth, where someone lives.','For this assignment, I chose a hunter living alone in the rural USA. The main points I tried to focus on in this assignment were the composition of the diorama and the story it was telling the viewer.','Modeled in Blender, Textured in Photoshop.'],
+      ['1t0MO1Wl8jW-iod_5QBpA83oxxRLMd9er','1xqPeclO74fA7M72Vf5smMVxwQpGpaSl7','1Sm8eJdQWUa-U2X84s9fBHM2gM54M5KDQ'],['Blender','Photoshop'])
   ];
 
   /* ---------- about ---------- */
@@ -194,11 +196,12 @@
       '<div class="pf-card pf-idc"><div class="pf-portrait">Y<img src="assets/media/portrait.jpg" alt="Yoav Stadler" loading="lazy"></div>'+
       '<h3>Yoav Stadler</h3>'+
       '<dl class="pf-stats"><dt>Class</dt><dd>Game &middot; Systems Designer</dd><dt>Guild</dt><dd>Howest DAE - Independent Game Production (2025 - now)</dd><dt>Quests cleared</dt><dd>8 shipped mobile titles, 5 student games and jam entries</dd><dt>Former role</dt><dd>Product Manager &amp; Game Designer, AppCentral</dd></dl></div>'+
-      '<div class="pf-card pf-introc"><h4>Introduction</h4><p class="lead">Hi, I\'m Yoav Stadler, a game designer who thinks in systems first.</p>'+
-      '<p>At AppCentral, I shipped 8 mobile titles as Product Manager, a role that meant owning level design, balancing and player retention, not just the product roadmap.</p>'+
-      '<p>These days, Howest Digital Arts &amp; Entertainment is where I\'m sharpening that craft, building out my coding, 3D art and design fundamentals.</p>'+
-      '<p>My design process starts with how players actually behave. The systems come after, not the other way around.</p>'+
-      '<blockquote class="pf-quote">Today might be the chance to let your talent bloom.<br>Maybe tomorrow, the day after, or next year...<br>...But if you think it will never come, it probably never will.</blockquote>'+
+      '<div class="pf-card pf-introc"><h4>Introduction</h4><p class="lead">Hi, I\'m Yoav, a game designer focused on systems.</p>'+
+      '<p>I design around what the players should experience and use systems to support it. In Bumping Mayhem, I wanted ramming enemies to feel satisfying, but players kept crashing into the objective they were supposed to protect. So I gave it a shield that stops enemies but lets the player drive straight through.</p>'+
+      '<p>At AppCentral I was Product Manager &amp; Game Designer. I shipped 8 games there and worked on their level design, balancing and retention, alongside other avenues as part of my work in a start-up company.</p>'+
+      '<p>Now I\'m studying Independent Game Production at Howest DAE, where I design, program and make 3D art.</p>'+
+      '<p>I\'m looking for a game or systems design internship from February to June 2028.</p>'+
+      '<blockquote class="pf-quote">Today might be the chance to let your talent bloom.<br>Maybe tomorrow, the day after, or next year...<br>...But if you think it will never come, it probably never will.<br>- Oikawa Toru (Haikyuu!!)</blockquote>'+
       '<div class="pf-btns"><a class="pf-btn" href="'+CV+'" target="_blank" rel="noopener">View CV (PDF)</a><a class="pf-btn ghost" href="#contact">Send a message</a></div></div>'+
       '<div class="pf-card pf-skillc"><div><h4>Abilities</h4><div class="pf-chips"><span>Systems design</span><span>Balancing</span><span>Level design</span><span>GDD documentation</span><span>Playtesting</span><span>Retention analysis</span></div></div>'+
       '<div><h4>Equipment</h4><div class="pf-chips"><span>Unity</span><span>C#</span><span>MonoGame</span><span>Blender</span><span>Substance Painter</span><span>Photoshop</span></div></div></div>'+
@@ -220,17 +223,16 @@
         return '<section class="pf-lsec pf-l-'+s.lay+'">'+(s.lay==='left'?ph+t:t+ph)+'</section>'}).join('')+'</div>'}},
     {id:'journey',name:'Experience',tag:'Quest log',render:function(){
       return badges(['AppCentral','Mar 2023 - Jul 2024'])+'<h3>Product Manager &amp; Game Designer</h3>'+
-      '<p>That philosophy started taking shape at AppCentral:</p>'+
-      '<ul class="pf-ul pf-xp"><li><b>Designed &amp; balanced core game systems</b><em>Tuned mechanics and progression loops to optimize playtime and retention.</em></li>'+
-      '<li><b>Bridged design and engineering</b><em>Worked cross-functionally with developers and UI/UX to ship mechanics smoothly.</em></li>'+
-      '<li><b>Owned GDD documentation</b><em>Kept design specs clear and current across teams.</em></li>'+
-      '<li><b>Ran playtesting &amp; balance passes</b><em>Surfaced issues early and iterated on fixes with the team.</em></li>'+
-      '<li><b>Analyzed player data to drive retention</b><em>Used KPIs to refine mechanics and improve player satisfaction.</em></li></ul>'+
+      '<ul class="pf-ul pf-xp"><li><b>Designed &amp; balanced core game systems</b><em>Tuned mechanics and progression in order to optimize playtime and retention.</em></li>'+
+      '<li><b>Bridged design and engineering</b><em>Worked with developers &amp; UI/UX simultaneously to ship mechanics.</em></li>'+
+      '<li><b>Owned GDD documentation</b><em>Kept design pillars clear and updated across teams in order to ensure consistency.</em></li>'+
+      '<li><b>Ran playtesting &amp; balance passes</b><em>Surfaced issues such as misaligned difficulty, problematic designs and bugs early and iterated on fixes with the team.</em></li>'+
+      '<li><b>Analyzed player data to drive retention</b><em>Used playtime, retention &amp; exit points to refine mechanics and improve player satisfaction.</em></li></ul>'+
       '<div class="pf-btns"><a class="pf-btn" href="#games/shipped">See the 8 shipped games &rarr;</a></div>'}},
     {id:'school',name:'Education',tag:'Training',render:function(){
       return '<div class="pf-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">'+
       '<div class="pf-card"><h3>Howest - Digital Arts &amp; Entertainment</h3><p class="pf-sub">Bachelor\'s degree - Independent Game Production &middot; Kortrijk, Belgium &middot; 2025 - present</p><ul class="pf-ul"><li>Game design, programming in Unity / C# and MonoGame, and 3D art in Blender.</li><li><b>Bumping Mayhem:</b> Game Lead &amp; Lead Designer (team of 3) on a vehicular wave-defense game built around exponential power-ups.</li><li><b>Game jams:</b> Big Red, Little Red (2-player co-op, team of 4, under 72 hours) and Clock Out (top-down stealth puzzle, team of 3, under 48 hours).</li></ul></div>'+
-      '<div class="pf-card"><h3>The Open University</h3><p class="pf-sub">AAS - Associate of Applied Science &middot; 2021 - 2022</p><ul class="pf-ul"><li>Developed a multi-level casual mobile game with unique mechanics, showcasing creativity and adaptability under pressure.</li><li>Researched gaming market trends, players\' incentives, and gameplay loops to optimize game design.</li><li>Led a team in developing a final project game, managing gameplay mechanics, UX/UI, technical implementation, designing game economy and itemization systems, and balancing loot drops and player rewards.</li><li>Hands-on experience with Unity, Adobe Photoshop, and game balancing tools.</li></ul></div></div>'}}
+      '<div class="pf-card"><h3>The Open University</h3><p class="pf-sub">AAS - Associate of Applied Science &middot; 2021 - 2022</p><ul class="pf-ul"><li><b>Warped:</b> Game Lead &amp; Lead Designer (team of 7) on a first-person sci-fi puzzle-action game built on telekinesis and gravity inversion, which I also programmed.</li><li><b>Worldly Adventures:</b> Game Designer &amp; Level Designer (team of 5) on an arcade game with themed worlds and mini games.</li><li>Designed game economy and itemization systems, balancing loot drops and player rewards.</li></ul></div></div>'}}
   ];
 
   /* ---------- contact ---------- */

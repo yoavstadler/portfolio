@@ -6,15 +6,15 @@
    the raw content (role, team, contributions, pictures...), so this site can lay it out in its own way. */
 const fs=require('fs'),path=require('path');
 const OUT=path.join(__dirname,'..');
-const V='8';
+const V='9';
 let src=fs.readFileSync(path.join(__dirname,'data.js'),'utf8');
 const HOOK=`
   project=function(o){return o};
   media=function(items,alt,layout){return {media:items,layout:layout||'grid'}};
   mp4=function(src,t,poster){return {mp4:src,title:t,poster:poster}};
   yt=function(id,t){return {yt:id,title:t}};
-  model=function(id,name,uid,thumb,text,show){return {id:id,name:name,tag:'3D',raw:{uid:uid,thumb:thumb,text:[].concat(text).join(' '),show:show}}};
-  gdd=function(id,name,pid,lead,text){return {id:id,name:name,tag:lead?'Lead':'GDD',raw:{pid:pid,lead:lead,text:text}}};
+  model=function(id,name,uid,thumb,text,show,tools){return {id:id,name:name,tag:'3D',raw:{uid:uid,thumb:thumb,text:[].concat(text),show:show,tools:tools||['Blender','Substance Painter','Unity']}}};
+  gdd=function(id,name,pid,lead){return {id:id,name:name,tag:lead?'Lead':'GDD',raw:{pid:pid,lead:lead}}};
 `;
 if(!/function paras\(a\)\{[^\n]*\n/.test(src))throw new Error('data.js changed: hook point (function paras) not found');
 src=src.replace(/(function paras\(a\)\{[^\n]*\n)/,'$1'+HOOK);
@@ -98,9 +98,9 @@ const rows=GAMES.map(g=>({file:g.file,name:g.name,role:g.m.Role,cover:g.cover,pi
 const ART=S.art.items.map(a=>{const s=a.raw.show,f=s[0];return {id:a.id,name:a.name,cover:typeof f==='string'?IMG(f,1200):IMG(f.poster,1200)}});
 page('index.html','Yoav Stadler - Game &amp; Systems Designer','Portfolio of Yoav Stadler, game and systems designer: game jams, student games, shipped mobile titles, design documents and 3D art.',
   '<section class="hero"><div class="wrap heroin"><div class="herotxt">'+label('Game &amp; Systems Designer')+
-  '<h1>A game designer who thinks in systems first.</h1>'+
-  '<p class="lead">I shipped 8 mobile titles at AppCentral as Product Manager &amp; Game Designer, owning level design, balancing and player retention. Now I\'m sharpening the craft at Howest Digital Arts &amp; Entertainment.</p>'+
-  '<p>My design process starts with how players actually behave. The systems come after, not the other way around.</p>'+
+  '<h1>A game designer focused on systems.</h1>'+
+  '<p class="lead">I shipped 8 mobile titles at AppCentral as Product Manager &amp; Game Designer, designing and balancing their core systems. Now I\'m studying Independent Game Production at Howest DAE, where I design, program and make 3D art.</p>'+
+  '<p>I design around what the players should experience and use systems to support it.</p>'+
   '<div class="btns"><a class="btn" href="#work">See my work</a><a class="btn ghost" href="'+CV+'" '+ext+'>View CV (PDF)</a></div></div>'+
   '<div class="heropic"><img src="assets/media/portrait.jpg" alt="Yoav Stadler" width="900" height="1200"></div></div>'+
   '<div class="wrap"><ul class="facts"><li><b>8</b><span>shipped mobile titles</span></li><li><b>5</b><span>student and jam games</span></li><li><b>7</b><span>design documents</span></li><li><b>2</b><span>games as Game Lead</span></li></ul></div></section>'+
@@ -137,7 +137,7 @@ GAMES.forEach(g=>{const d=g.d,m=g.m;
 /* shipped games */
 page(SHIPPED.file,'8 Shipped Games - Yoav Stadler','Eight hyper-casual mobile games shipped at AppCentral.',
   '<article class="proj"><header class="phead wrap">'+label('Shipped &middot; AppCentral')+'<h1>8 Shipped Games</h1><p class="role">Product Manager &amp; Game Designer &middot; Mar 2023 - Jul 2024</p>'+
-  '<p class="lead">Eight hyper-casual mobile titles shipped to the App Store. In a small startup team, PM meant owning level design, balancing and feature decisions alongside the roadmap and metrics.</p></header>'+
+  (item('shipped').render().match(/<p class="lead">[\s\S]*?<\/p>/)||[])[0]+'</header>'+
   '<section class="wrap pgrid"><div class="infobox"><h2>Studio info</h2><dl class="info"><div><dt>Studio</dt><dd>AppCentral</dd></div><div><dt>Platform</dt><dd>iOS (App Store)</dd></div><div><dt>Role</dt><dd>Product Manager &amp; Game Designer</dd></div><div><dt>Period</dt><dd>March 2023 - July 2024</dd></div><div><dt>Genre</dt><dd>Hyper-casual</dd></div></dl></div>'+
   '<div class="did"><h2>What I owned</h2>'+fixLinks(item('journey').render()).replace(/<div class="pf-badges">[\s\S]*?<\/div>/,'').replace(/<h3>[\s\S]*?<\/h3>/,'').replace(/<p>That philosophy[\s\S]*?<\/p>/,'').replace(/<div class="pf-btns">[\s\S]*<\/div>$/,'')+'</div></section>'+
   '<section class="wrap"><h2 class="gh">The games</h2><div class="apps">'+RAW.shipped.map(s=>'<a class="app" href="https://apps.apple.com/'+s[3]+'/app/'+s[4]+'/id'+s[2]+'" '+ext+'><span class="icon" data-letter="'+s[1]+'"><img src="https://unavatar.io/apple-store/'+s[2]+'" alt="" loading="lazy" onerror="this.remove()"></span><span><b>'+esc(s[0])+'</b><em>'+esc(s[5])+'</em><small>App Store &rarr;</small></span></a>').join('')+'</div></section></article>'+prevnext(SHIPPED.file));
@@ -151,7 +151,7 @@ function artBlock(a){const r=a.raw,show=r.show;
     if(s.html&&s.html.mp4)return '<figure>'+video(Object.assign({},s.html,{title:a.name+' - animation'}))+'<figcaption>Animation</figcaption></figure>';
     if(s.html){const vm=s.html.match(/player\.vimeo\.com\/video\/(\d+)/);if(vm)return '<figure><div class="vid"><button type="button" class="lazy" data-src="https://player.vimeo.com/video/'+vm[1]+'?title=0&byline=0&portrait=0&autoplay=1" data-title="'+esc(a.name)+' - animation" style="background-image:url('+IMG(show[0].poster||show[0])+')" aria-label="Play '+esc(a.name)+' animation"><span><i></i>Play animation</span></button></div><figcaption>Animation</figcaption></figure>'}
     return ''});
-  return '<section class="model" id="'+a.id+'"><div class="mhead"><div>'+label('Blender &middot; Substance Painter'+(/Unity/.test(r.text)?' &middot; Unity':''))+'<h2>'+esc(a.name)+'</h2></div><p>'+r.text+'</p></div>'+
+  return '<section class="model" id="'+a.id+'"><div class="mhead"><div>'+label(r.tools.join(' &middot; '))+'<h2>'+esc(a.name)+'</h2></div><div>'+r.text.map(p=>'<p>'+p+'</p>').join('')+'</div></div>'+
     '<div class="mtop">'+tiles[0]+'<figure class="skf"><div class="vid sk"><button type="button" class="lazy" data-src="https://sketchfab.com/models/'+r.uid+'/embed?autostart=1" data-title="'+esc(a.name)+' - 3D model" data-allow="autoplay; fullscreen; xr-spatial-tracking" style="background-image:url('+SKFB+r.uid+'/thumbnails/'+r.thumb+')" aria-label="Load the 3D model of '+esc(a.name)+'"><span><i></i>Explore in 3D</span></button></div><figcaption>Interactive 3D model &middot; <a href="https://sketchfab.com/3d-models/'+r.uid+'" '+ext+'>Open on Sketchfab &nearr;</a></figcaption></figure></div>'+
     (tiles.length>1?'<div class="mrest">'+tiles.slice(1).join('')+'</div>':'')+'</section>'}
 page('3d-art.html','3D Art - Yoav Stadler','3D art by Yoav Stadler: Gambling Robuddy, The Risen, Artisan\'s Desk, Sukuna\'s Malevolent Shrine, Forest Loner Diorama.',
@@ -161,7 +161,7 @@ page('3d-art.html','3D Art - Yoav Stadler','3D art by Yoav Stadler: Gambling Rob
 
 /* ---------- design documents ---------- */
 const logHtml=item('log').render();
-const logP=(logHtml.match(/<\/div><div>\s*<p>([\s\S]*?)<\/p>/)||[])[1],logUl=(logHtml.match(/<ul class="pf-ul">([\s\S]*?)<\/ul>/)||[])[1];
+const logP=(logHtml.match(/<\/div><div>\s*((?:<p>[\s\S]*?<\/p>)+)/)||[])[1],logUl=(logHtml.match(/<ul class="pf-ul">([\s\S]*?)<\/ul>/)||[])[1];
 const LOGID='17ti0blt8rceYqNd_v5MBtP4S3-yf9eCy';
 const docBtns=(pid,extra)=>'<div class="btns"><button type="button" class="btn" data-embed="'+PREV(pid)+'">Read it here</button><a class="btn ghost" href="'+PREV(pid)+'" '+ext+'>Open in new tab</a><a class="quiet" href="'+DL(pid)+'">Download PDF</a>'+(extra||'')+'</div>';
 const fans=S.docs.items.filter(d=>d.raw);
@@ -169,10 +169,10 @@ page('design-docs.html','Design Documents - Yoav Stadler','Systems design logs a
   '<header class="phead wrap">'+label('Documentation')+'<h1>Design Docs</h1><p class="lead">Iteration logs with the real numbers behind each change, and breakdowns of games I admire.</p>'+
   '<nav class="jump"><a href="#log">Systems design log</a><a href="#fan">Fan GDD series</a></nav></header>'+
   '<section class="wrap logbox" id="log"><div class="logpic"><button type="button" class="shot zoom" aria-label="Enlarge the wave difficulty chart"><img src="assets/media/brlr-wave-chart.jpg" alt="Wave difficulty chart - enemy load and enemy mix across 20 waves" loading="lazy"></button></div>'+
-  '<div>'+label('Systems design log &middot; Big Red, Little Red')+'<h2>Wave Spawning Difficulty</h2><p>'+logP+'</p><ul class="checks">'+logUl+'</ul>'+docBtns(LOGID,'<a class="quiet" href="big-red-little-red.html">See the game &rarr;</a>')+'</div></section>'+
-  '<section class="wrap" id="fan"><div class="sechead"><h2>Fan GDD series</h2><p>'+strip(RAW.fanNote).replace(/^Why “fan” GDDs\?\s*|^Why &ldquo;fan&rdquo; GDDs\?\s*/,'')+'</p></div>'+
+  '<div>'+label('Systems design log &middot; Big Red, Little Red')+'<h2>Wave Spawning Difficulty</h2>'+logP+'<ul class="checks">'+logUl+'</ul>'+docBtns(LOGID,'<a class="quiet" href="big-red-little-red.html">See the game &rarr;</a>')+'</div></section>'+
+  '<section class="wrap" id="fan"><div class="sechead"><h2>Fan GDD series</h2><div>'+RAW.fanNote.replace(/<\/?aside[^>]*>/g,'').replace(/<strong>[\s\S]*?<\/strong>\s*/,'')+'</div></div>'+
   '<div class="gdds">'+fans.map(f=>'<article class="gdd'+(f.raw.lead?' leadg':'')+'"><div class="cover"><img src="'+IMG(f.raw.pid,700)+'" alt="'+esc(f.name)+' fan GDD cover" loading="lazy">'+(f.raw.lead?'<span class="tag">Most in-depth</span>':'')+'</div>'+
-    '<div class="gtxt"><h3>'+esc(f.name)+'</h3><p>'+f.raw.text+'</p>'+docBtns(f.raw.pid)+'</div></article>').join('')+'</div></section>');
+    '<div class="gtxt"><h3>'+esc(f.name)+'</h3>'+docBtns(f.raw.pid)+'</div></article>').join('')+'</div></section>');
 
 /* ---------- about ---------- */
 const sheet=item('sheet').render();

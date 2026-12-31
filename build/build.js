@@ -6,7 +6,7 @@
    the raw content (role, team, contributions, pictures...), so this site can lay it out in its own way. */
 const fs=require('fs'),path=require('path');
 const OUT=path.join(__dirname,'..');
-const V='7';
+const V='8';
 let src=fs.readFileSync(path.join(__dirname,'data.js'),'utf8');
 const HOOK=`
   project=function(o){return o};

@@ -329,3 +329,5 @@ video.loop{width:100%;object-fit:cover;border-radius:var(--r);background:#000;di
   .pf-lrow figure{flex-basis:100%!important}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* No full-screen white flash. Chrome on Windows can hand a playing video to a separate hardware layer (MPO), which on some PCs makes the whole window flash. It only does that for videos that are perfectly straight, so every player is turned by an invisible 0.01 degree and stays part of the normal page. Do not remove. */
+.vid:not(.sk) iframe,.vid video,video.loop{rotate:.01deg}
